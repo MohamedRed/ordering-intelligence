@@ -58,11 +58,11 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
     c.concat(m)
     c.clipRRect(mask, True)
     key = t
-    if ui in {"app", "sms", "call"}:
+    if ui in {"channel", "telegram", "snap"}:
         key = 402
     if ui == "queue" and t < 854:
         key = 806
-    if ui == "menu" and t > 634:
+    if ui == "cart":
         key = 646
     c.drawImageRect(retina(ui, key), sk.Rect.MakeWH(384, 829), mipmap)
     # Softbox reflection travelling across the curved glass.

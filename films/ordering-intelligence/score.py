@@ -14,7 +14,7 @@ def music():
     song = recording(623)
     track = np.zeros((DURATION, 2))
     cursor = 0
-    # Recut the 124 bpm original at phrase boundaries. Breaks for speech and the kitchen.
+    # Recut the 124 bpm original at phrase boundaries. Breaks for invites and the kitchen.
     for start, bars in [(0, 2), (6, 2), (8, 4), (4, 1), (12, 2), (16, 4), (46, 2), (88, 6), (136, 2)]:
         n = bars * SR * 2
         a = round(start * SR * 240 / 124)
@@ -69,14 +69,14 @@ def effects():
     # Physical details around the product shots.
     hit(0, 444, 0.053, 1, -0.07, 1.9)
     hit(0, 123, 0.064, 1.03, 0.03, 1.2)
-    hit(4, 1350, 0.115, 1.08, 0, 0.45)
-    hit(18, 1350, 0.069, 1.08, 0, 0.42)
+    hit(5, 1791, 0.092, 1.24, 0.01, 0.49)
+    hit(9, 1791, 0.07, 1.57, 0.05, 0.53)
     hit(15, 134, 0.111, 1.05, -0.26, 0.19)
     hit(30, 1433, 0.148, 0.94, 0.2)
     hit(46, 123, 0.065, 0.8, 0.18, 0.36)
     for t, rate, pos in [(62, 0.78, -0.28), (75, 0.96, 0.28), (1397, 0.82, -0.23), (1404, 0.98, 0.19)]:
         hit(t, 2933, 0.165, rate, pos, 0.42)
-    for t, rate in [(480, 0.94), (690, 0.76), (778, 1.17)]:
+    for t, rate in [(716, 0.96), (778, 1.17)]:
         hit(t, 2380, 0.139, rate, 0, 0.51)
     hit(900, 123, 0.12, 0.76, 0, 1.84)
     hit(921, 134, 0.106, 1.14, 0.12, 0.21)
@@ -95,14 +95,17 @@ def effects():
                     0.18 * (2 * i / len(text) - 1),
                     0.11,
                 )
-    for t in [69, 126, 270, 300, 330, 554, 615, 789, 934, 1006, 1091, 1161, 1215, 1385, 1458]:
+    for t in [69, 127, 189, 389, 494, 558, 691, 789, 934, 1006, 1091, 1161, 1215, 1385, 1458]:
         for i in range(3):
             hit(t + 2 * i, 1125 if i != 1 else 2541, 0.076 - 0.007 * i, 1 + 0.12 * i, -0.11 + 0.09 * i, 0.1)
-    for t in [120, 269, 300, 330, 487, 525, 617, 636, 711, 736, 855, 1117, 1211, 1449]:
+    for t in [121, 182, 218, 299, 361, 552, 607, 690, 722, 855, 1117, 1211, 1449]:
         hit(t, 2577, 0.124, 0.86 + (t % 5) * 0.13, 0.06)
-    for t in [4, 166, 375, 381, 627, 644, 815, 1086, 1123, 1316, 1407]:
+    for t in [4, 150, 270, 307, 375, 381, 492, 644, 815, 1086, 1123, 1316, 1407]:
         hit(t, 2356, 0.119, 0.89 + t % 5 * 0.11, -0.05)
-    hit(511, 1433, 0.108, 1.16, -0.15)
+    hit(732, 1791, 0.115, 0.95, -0.26, 0.66)
+    hit(744, 1791, 0.115, 1.27, 0.26, 0.66)
+    hit(303, 2356, 0.118, 1.19, 0.25)
+    hit(717, 1489, 0.055, 1.98, 0, 0.85, 0.18)
     for t, rate in [
         (58, 1.6),
         (121, 1.57),
@@ -132,7 +135,7 @@ def arrange():
     print("Premaster peak", np.max(abs(track)))
     if np.max(abs(track)) > 0.89:
         raise ValueError("Insufficient headroom")
-    wavfile.write(".work/Basil.wav", SR, track.astype(np.float32))
+    wavfile.write(".work/Together.wav", SR, track.astype(np.float32))
 
 
 if __name__ == "__main__":

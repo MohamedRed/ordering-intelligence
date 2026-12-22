@@ -3,17 +3,17 @@
 import skia as sk
 
 from components import BG, txt
-from guest import app, call, menu, sms, voice
-from ink import INK, WHITE, box, color, dot, paint
+from guest import cart, channel, host, snap, telegram
+from ink import WHITE, box, color, dot, paint
 from operations import dispatch, queue, tracking
 
-VIEWS = {fn.__name__: fn for fn in [voice, app, menu, sms, call, queue, dispatch, tracking]}
+VIEWS = {fn.__name__: fn for fn in [host, channel, cart, snap, telegram, queue, dispatch, tracking]}
 STILLS = {
-    "voice": 224,
-    "app": 402,
-    "sms": 402,
-    "call": 402,
-    "menu": 646,
+    "host": 239,
+    "channel": 402,
+    "telegram": 402,
+    "snap": 402,
+    "cart": 646,
     "queue": 806,
     "dispatch": 1124,
     "tracking": 1338,
@@ -23,7 +23,7 @@ STILLS = {
 def screen(c, name, t):
     c.clear(color(BG))
     VIEWS[name](c, t)
-    dark = INK if name == "app" else WHITE
+    dark = WHITE
     stamp = (
         "19:42"
         if name == "tracking" and t >= 1316

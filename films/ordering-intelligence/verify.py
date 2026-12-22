@@ -10,7 +10,7 @@ import numpy as np
 from ink import END, FPS, H, W
 from motion import frames, project
 
-movie = sys.argv[1] if len(sys.argv) > 1 else "Extra-Basil.mp4"
+movie = sys.argv[1] if len(sys.argv) > 1 else "Together.mp4"
 
 
 def streams():
@@ -32,9 +32,9 @@ def streams():
 
 # Per-shot static areas. Animated map and interaction regions are excluded.
 HOLDS = {
-    "voice": (141, 249, 55, 244),
-    "app": (386, 450, 60, 740),
-    "menu": (567, 675, 65, 670),
+    "host": (220, 251, 64, 773),
+    "channel": (386, 450, 60, 740),
+    "cart": (567, 675, 65, 670),
     "queue": (798, 888, 62, 694),
     "dispatch": (1100, 1138, 65, 688),
     "tracking": (1320, 1369, 80, 779),

@@ -17,14 +17,16 @@ def queue(c, t):
     a = ease(t, 854, 867)
     box(c, 19, 248, 346, 271, 28, CREAM)
     txt(c, "#042", 38, 312, 43, INK)
-    txt(c, "Phone", 340, 306, 19, INK, "m", 1)
+    txt(c, "Group", 340, 306, 19, INK, "m", 1)
     txt(c, "1   Margherita", 39, 367, 23, INK)
     txt(c, "1   Margherita", 39, 406, 23, INK)
+    txt(c, "Mia", 337, 367, 17, INK, "m", 1)
+    txt(c, "Sam", 337, 406, 17, INK, "m", 1)
     box(c, 64, 416, 142, 36, 18, RED)
     txt(c, "Extra basil", 135, 440, 19, WHITE, "b", 0.5)
     txt(c, "Delivery", 40, 492, 17, INK, "m")
     txt(c, "€27   Paid", 339, 492, 17, INK, "m", 1)
-    for i, (source, method) in enumerate([("Chat", "Pickup"), ("App", "Delivery")]):
+    for i, (source, method) in enumerate([("AI call", "Pickup"), ("App", "Delivery")]):
         y = 538 + 79 * i
         box(c, 20, y, 344, 68, 21, CARD)
         txt(c, f"#{43 + i:03d}", 36, y + 43, 24)
@@ -39,12 +41,12 @@ def dispatch(c, t):
     photo(c, "ride" if delivery else "basil", 22, 217, 340, 219, 0.65, 26)
     txt(c, "#042" if delivery else "#043", 26, 518, 59)
     txt(c, "Delivery" if delivery else "Pickup", 355, 512, 22, LIME, "m", 1)
-    txt(c, "Luca   /   Scooter" if delivery else "Mia   /   Counter", 26, 581, 27)
+    txt(c, "Luca   /   Scooter" if delivery else "Jo   /   Counter", 26, 581, 27)
     txt(c, "2 Margheritas" if delivery else "1 Margherita", 26, 622, 20, SUB, "m")
     if delivery:
         txt(c, "One with extra basil", 26, 657, 18, SUB, "m")
     done = t >= 1117
-    action(c, ("Driver assigned" if done else "Assign driver") if delivery else "Notify Mia", done)
+    action(c, ("Driver assigned" if done else "Assign driver") if delivery else "Notify Jo", done)
 
 
 @lru_cache(None)

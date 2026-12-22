@@ -1,93 +1,110 @@
-"""Voice, messaging and mobile channel views for the fictional Otto pizzeria."""
+"""Concept group-order surfaces, illustrated with the same restaurant and guests."""
 
-from math import cos, pi, sin
-
-from art import disc, mark, photo, shade
-from components import BG, CARD, CREAM, RED, SUB, action, txt
-from ink import INK, LIME, WHITE, box, color, dot
+from art import avatar, disc, photo, shade
+from components import BG, CREAM, SUB, action, head, txt
+from ink import INK, LIME, WHITE, box, color, dot, line
 from motion import ease
 
 
-def wave(c, t, x, y, w, h, col):
-    for i in range(43):
-        u = i / 42
-        z = 0.17 + 0.83 * sin(pi * u) ** 0.8
-        a = 0.17 + 0.83 * abs(cos(18 * u + t * 0.143) * sin(14 * u - t * 0.09))
-        v = 4 + h * z * a
-        box(c, x + i * w / 43, y - v / 2, w * 0.63 / 43, v, w * 0.31 / 43, col)
+def discord(c, t):
+    c.clear(color("20212A"))
+    txt(c, "#   dinner", 24, 105, 28)
+    avatar(c, 0, 46, 166, 24)
+    txt(c, "Mia", 84, 159, 18, WHITE, "b")
+    txt(c, "/liive Otto"[: round(11 * ease(t, 124, 146))], 83, 187, 22, "B4BAFF")
+    ui = ease(t, 141, 160)
+    if ui:
+        c.save()
+        c.translate(0, 615 * (1 - ui) ** 2)
+        photo(c, "oven", 23, 230, 338, 179, 0.5, 22)
+        txt(c, "Otto Nice", 23, 470, 43)
+        txt(c, "Pizza   /   Delivery", 25, 504, 17, SUB, "m")
+        txt(c, "Split payment", 25, 597, 21)
+        box(c, 295, 573, 60, 34, 17, LIME)
+        dot(c, 338, 590, 13, INK)
+        txt(c, "Everyone pays their share", 25, 638, 16, SUB, "m")
+        box(c, 22, 706, 340, 68, 34, "5865F2")
+        txt(c, "Start group order", 192, 747, 21, WHITE, "b", 0.5)
+        c.restore()
 
 
-def voice(c, t):
-    shade(
-        c, [(0, 68), (170, 825)], [color("3F130E"), color("A52710"), color(BG), color(BG)], [0, 0.29, 0.59, 1]
-    )
-    mark(c, 192, 110, 61, LIME)
-    txt(c, "Otto Nice", 192, 190, 45, WHITE, "title", 0.5)
-    txt(c, "AI answering", 192, 223, 17, CREAM, "m", 0.5)
-    wave(c, t, 47, 324, 290, 121, LIME)
-    for i, (line, start) in enumerate([("Two Margheritas.", 121), ("Extra basil", 143), ("on just one.", 183)]):
-        a = ease(t, start, start + 13)
-        if a:
-            c.save()
-            c.translate(0, 34 * (1 - a))
-            txt(c, line[: round(len(line) * a)], 28, 497 + i * 46, 38, LIME if i == 1 else WHITE)
-            c.restore()
-    dot(c, 192, 729, 37, RED)
-    c.save()
-    c.translate(192, 729)
-    c.rotate(135)
-    import skia as sk
-
-    from ink import paint
-
-    c.drawArc(sk.Rect.MakeXYWH(-20, -20, 40, 40), 10, 74, False, paint(WHITE, 1, 7))
-    for x, y in [(20, 4), (3, 20)]:
-        box(c, x - 6, y - 6, 12, 12, 4, WHITE)
-    c.restore()
+def invite(c, t):
+    head(c, "Otto Nice", "Invite friends")
+    photo(c, "oven", 24, 219, 336, 187, 0.5, 23)
+    txt(c, "Mia’s group order", 24, 459, 29)
+    txt(c, "Split payment   /   Delivery", 24, 494, 17, SUB, "m")
+    for i, (channel, col) in enumerate([("WhatsApp", "6BE69E"), ("Telegram", "79C8FF"), ("Discord", "AFB2FF")]):
+        y = 524 + 60 * i
+        tap = i == 0 and t >= 218
+        if tap:
+            box(c, 21, y, 341, 55, 28, col)
+        txt(c, channel, 39, y + 35, 21, INK if tap else col)
+        line(c, [(328, y + 21), (335, y + 28), (328, y + 35)], INK if tap else WHITE, 2)
+    action(c, "Copy invite link")
 
 
-def app(c, t):
-    box(c, 0, 0, 384, 429, 0, "FF4B2A")
-    txt(c, "Otto Nice", 26, 100, 26, INK)
-    txt(c, "Delivery", 355, 96, 15, INK, "m", 1)
-    disc(c, 192, 265, 283, -23)
-    txt(c, "Margherita", 24, 498, 48)
-    txt(c, "€12", 355, 496, 28, LIME, "title", 1)
-    txt(c, "San Marzano, mozzarella, basil", 25, 535, 18, SUB, "m")
-    txt(c, "Extra basil", 25, 629, 21)
-    box(c, 299, 604, 59, 33, 17, LIME)
-    dot(c, 340, 620.5, 13, INK)
-    action(c, "Add to order")
+def host(c, t):
+    discord(c, min(194, t))
+    if t >= 184:
+        c.save()
+        c.translate(0, 830 * (1 - ease(t, 184, 202)))
+        box(c, 0, 0, 384, 830, 0, BG)
+        invite(c, t)
+        c.restore()
 
 
-def sms(c, t):
-    mark(c, 192, 99, 48, LIME)
-    txt(c, "Otto Nice", 192, 164, 25, WHITE, "title", 0.5)
-    txt(c, "Messages", 192, 189, 15, SUB, "m", 0.5)
-    box(c, 78, 255, 284, 66, 31, "3355EE")
-    txt(c, "One Margherita, please.", 220, 296, 21, WHITE, "title", 0.5)
-    box(c, 22, 344, 286, 281, 28, CARD)
-    photo(c, "oven", 32, 354, 266, 152, 0.5, 20)
-    txt(c, "Margherita", 43, 549, 28)
-    txt(c, "€12", 284, 548, 24, LIME, "title", 1)
-    txt(c, "Pickup or delivery?", 43, 596, 21)
-    action(c, "Pickup")
+def channel(c, t):
+    c.clear(color("252638"))
+    txt(c, "Discord", 192, 106, 30, WHITE, "b", 0.5)
+    photo(c, "oven", 20, 160, 344, 200, 0.5, 27)
+    txt(c, "Otto Nice", 22, 426, 44)
+    txt(c, "Group order", 23, 470, 22, "B5BBFF")
+    for i, (name, note) in enumerate([("Mia", "Host"), ("Sam", "Joined")]):
+        y = 541 + i * 83
+        avatar(c, i, 53, y, 30)
+        txt(c, name, 101, y + 8, 24)
+        txt(c, note, 351, y + 6, 17, SUB, "m", 1)
+    box(c, 22, 718, 340, 66, 33, "5865F2")
+    txt(c, "Open shared cart", 192, 760, 21, WHITE, "b", 0.5)
 
 
-def call(c, t):
-    voice(c, 224)
+def snap(c, t):
+    shade(c, [(0, 0), (100, 675)], [color("37271B"), color("CA662C"), color("24170D")], [0, 0.6, 1])
+    txt(c, "Snapchat", 192, 106, 30, "FFFF46", "b", 0.5)
+    disc(c, 191, 371, 328, 22)
+    txt(c, "Margherita", 192, 614, 44, CREAM, "title", 0.5)
+    txt(c, "Otto Nice   /   €12", 192, 654, 20, WHITE, "m", 0.5)
+    box(c, 22, 718, 340, 66, 33, "FFFC00")
+    txt(c, "Add to cart", 192, 760, 21, INK, "b", 0.5)
 
 
-def menu(c, t):
-    photo(c, "oven", 0, 0, 384, 256)
-    shade(c, [(0, 112), (0, 255)], [color(BG, 0.08), color(BG), color(BG)], [0, 0.99, 1])
-    txt(c, "Otto", 20, 241, 75)
-    txt(c, "Nice", 354, 239, 24, WHITE, "title", 1)
-    txt(c, "Tonight’s menu", 24, 314, 34)
-    for i, (name, cost) in enumerate([("Margherita", "€12"), ("Classica", "€10"), ("Basil pesto", "€14")]):
-        y = 385 + 112 * i
-        photo(c, ["oven", "pizza", "basil"][i], 25, y - 39, 81, 81, 0.5, 18)
-        txt(c, name, 121, y - 1, 23)
-        txt(c, "Available", 121, y + 25, 15, LIME, "m")
-        txt(c, cost, 354, y + 6, 21, WHITE, "title", 1)
-    action(c, "Published" if t >= 618 else "Publish menu", t >= 618)
+def telegram(c, t):
+    c.clear(color("11253B"))
+    txt(c, "Telegram", 192, 106, 30, "78D3FF", "b", 0.5)
+    box(c, 62, 190, 298, 68, 32, "286CA5")
+    txt(c, "Pizza from Otto tonight?", 211, 232, 21, WHITE, "title", 0.5)
+    box(c, 20, 288, 313, 366, 27, "233E59")
+    photo(c, "basil", 30, 298, 293, 173, 0.5, 19)
+    txt(c, "Otto Nice", 43, 531, 38)
+    txt(c, "Group order", 43, 568, 20, "8FDCFF", "m")
+    box(c, 34, 589, 285, 51, 26, "386688")
+    txt(c, "Join order", 176, 622, 19, WHITE, "b", 0.5)
+    box(c, 20, 721, 344, 58, 29, "233E59")
+    txt(c, "Message", 43, 756, 18, SUB, "m")
+
+
+def cart(c, t):
+    head(c, "Otto Nice", "Shared cart")
+    for i, name in enumerate(["Mia", "Sam"]):
+        y = 228 + 160 * i
+        avatar(c, i, 46, y, 22)
+        txt(c, name, 83, y + 7, 21)
+        txt(c, "€12", 353, y + 7, 22, LIME, "title", 1)
+        disc(c, 65, y + 79, 78, i * 65)
+        txt(c, "Margherita", 122, y + 72, 24)
+        txt(c, ["Classic", "Extra basil"][i], 123, y + 104, 18, LIME if i else SUB, "m")
+    txt(c, "Delivery", 25, 605, 20, SUB)
+    txt(c, "€3", 352, 605, 21, WHITE, "m", 1)
+    txt(c, "Total", 24, 674, 31)
+    txt(c, "€27", 353, 674, 34, WHITE, "title", 1)
+    action(c, "Pay my share")

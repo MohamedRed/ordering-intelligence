@@ -12,14 +12,14 @@ import restaurant
 from ink import END, FPS, H, W, pixels
 
 CUTS = [
-    (60, opening.call),
+    (60, opening.message),
     (120, opening.two),
-    (270, opening.voice),
-    (360, opening.verbs),
+    (270, opening.host),
+    (360, opening.invitation),
     (480, opening.channels),
-    (540, restaurant.scan),
-    (690, restaurant.menu),
-    (780, restaurant.receipt),
+    (540, restaurant.merge),
+    (690, restaurant.cart),
+    (780, restaurant.split),
     (900, restaurant.kitchen),
     (990, restaurant.finish),
     (1140, delivery.dispatch),
@@ -38,7 +38,7 @@ def draw(t):
 
 
 def encode():
-    movie = ".work/Picture-Basil.mp4"
+    movie = ".work/Picture-Together.mp4"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -71,8 +71,8 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Extra Basil • Ordering Intelligence | Liive Studio",
-        ".work/cut-Basil.mp4",
+        "title=Together • Ordering Intelligence | Liive Studio",
+        ".work/cut-Together.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(END):
@@ -82,7 +82,7 @@ def encode():
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Basil.mp4").replace(movie)
+    Path(".work/cut-Together.mp4").replace(movie)
 
 
 if __name__ == "__main__":

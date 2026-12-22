@@ -82,3 +82,14 @@ def sprig(c, x, y, width, rot):
     )
     c.drawImageRect(im, sk.Rect.MakeXYWH(-width / 2, -width / 2, width, width), mipmap, p)
     c.restore()
+
+
+def avatar(c, index, x, y, r):
+    im = texture("art/faces")
+    w, h = im.width() / 2, im.height() / 2
+    a, b = index % 2 * w, index // 2 * h
+    area = sk.Rect.MakeXYWH(a + 0.045 * w, b + 0.045 * h, 0.91 * w, 0.91 * h)
+    c.save()
+    c.clipRRect(sk.RRect.MakeOval(sk.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r)), True)
+    c.drawImageRect(im, area, sk.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), mipmap)
+    c.restore()
