@@ -1,18 +1,19 @@
 """Shared cart, split checkout and restaurant ticket."""
 
-from art import avatar
 from graphics import light, out, words
 from ink import INK, LIME, WHITE, box, color, label
 from motion import ease
 from optics import handset
+from people import GUESTS, portrait
 
 
 def kitchen(c, t):
     light(c, t, 4)
     c.save()
     c.translate(0, -940 * ease(t, 1016, 1041) ** 2)
+    portrait(c, 1, 194, 192, 69 * out(t, 931, 12))
     words(c, t, 934, 126, 384, 111, "One kitchen.", WHITE, "thin")
-    words(c, t, 945, 125, 547, 159, "Order #042", WHITE)
+    words(c, t, 945, 125, 547, 151, "Sam’s pizza", WHITE)
     a = out(t, 962, 16)
     if a:
         box(c, 122, 605, 649 * a, 155, 79, LIME)
@@ -25,14 +26,14 @@ def cart(c, t):
     light(c, t, 2)
     c.save()
     c.translate(1010 * ease(t, 818, 840) ** 2, 0)
-    for i, (name, note) in enumerate([("Mia", "Classic"), ("Sam", "Extra basil")]):
+    for i, (name, _, note) in enumerate(GUESTS):
         start = 741 + i * 34
         y = 364 + i * 314
         a = out(t, start, 17)
         if a:
-            avatar(c, i, 984, y, 89 * a)
-            words(c, t, start, 1114, y - 20, 72, name, INK, "thin")
-            words(c, t, start + (18 if i else 6), 1107, y + 102, 124, note, "BF260F" if i else INK)
+            portrait(c, i, 984, y, 89 * a)
+            words(c, t, start, 1150, y - 20, 72, name, INK, "thin")
+            words(c, t, start + (18 if i else 6), 1146, y + 102, 124, note, "BF260F" if i else INK)
 
     c.restore()
     handset(c, t)
@@ -48,7 +49,7 @@ def split(c, t):
         q = ease(t, 853, 865)
         label(c, "€27", 960, 698 - 169 * q, 318 - 150 * q, INK, "title", 0.5, -17 + 9 * q, 1 - q)
     if v:
-        for i, name in enumerate(["Mia", "Sam"]):
+        for i, (name, _, note) in enumerate(GUESTS):
             x = 960 + (2 * i - 1) * 424 * v
             y = 576 + 254 * (1 - v)
             c.save()
@@ -56,8 +57,8 @@ def split(c, t):
             c.scale(v, v)
             box(c, -390, -232, 780, 495, 81, INK if i == 0 else WHITE)
             fg = WHITE if i == 0 else INK
-            avatar(c, i, -257, -113, 64)
-            label(c, name, -158, -82, 84, fg, "title", 0, -4)
+            portrait(c, i, -257, -113, 64)
+            label(c, name, -126, -82, 84, fg, "title", 0, -4)
             label(c, "€13.50", 0, 111, 188, fg, "title", 0.5, -10)
             tick = out(t, 881 + 12 * i, 11)
             if tick:

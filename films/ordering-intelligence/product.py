@@ -11,7 +11,7 @@ from motion import frames, project, shots
 
 root = Path.cwd()
 base = root / "assets/Handset.blend"
-out = root / "Service.blend"
+out = root / "Origins.blend"
 
 
 def interface(pack):
@@ -50,7 +50,7 @@ def interface(pack):
 def build(pack=True):
     bpy.ops.wm.open_mainfile(filepath=str(base))
     scene = bpy.context.scene
-    scene.name = "Service • devices"
+    scene.name = "Origins • devices"
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 4
     scene.cycles.max_bounces = 0

@@ -7,6 +7,7 @@ from graphics import light, out, words
 from ink import INK, LIME, WHITE, color, label
 from motion import ease
 from optics import handset
+from people import pair
 
 
 def dispatch(c, t):
@@ -14,11 +15,12 @@ def dispatch(c, t):
     if t < 1139:
         c.save()
         c.translate(1100 * ease(t, 1101, 1129) ** 2, 0)
-        words(c, t, 1063, 905, 463, 100, "For the counter", WHITE, "thin")
+        words(c, t, 1063, 905, 463, 118, "For Jo", WHITE, "thin")
         words(c, t, 1071, 899, 670, 197, "Pickup.", LIME)
         c.restore()
     else:
-        words(c, t, 1144, 111, 451, 103, "For the road", WHITE, "thin")
+        pair(c, 192, 238, 77 * out(t, 1140, 11))
+        words(c, t, 1144, 111, 451, 102, "For Mia & Sam", WHITE, "thin")
         words(c, t, 1150, 104, 657, 181, "Delivery.", LIME)
     handset(c, t)
 
@@ -31,13 +33,14 @@ def tracking(c, t):
     words(c, t, 1220, 131, 690, 244, "live.", LIME)
     c.restore()
     if t > 1258:
+        pair(c, 192, 214, 74 * out(t, 1258, 13))
         words(c, t, 1258, 120, 453, 156, "19:42", WHITE, "thin")
         words(c, t, 1270, 118, 657, 175, "Delivered.", LIME)
     handset(c, t)
 
 
 def packages(c, t):
-    c.drawImage(sk.Image.open(f".work/cartons/{t}.jpg"), 0, 0)
+    c.drawImage(sk.Image.open(f".work/origins-boxes/{t}.jpg"), 0, 0)
 
 
 def signoff(c, t):

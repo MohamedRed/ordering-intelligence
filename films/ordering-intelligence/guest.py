@@ -1,16 +1,17 @@
 """Concept group-order surfaces, illustrated with the same restaurant and guests."""
 
-from art import avatar, disc, photo, shade
+from art import disc, photo, shade
 from branding import logo
 from components import BG, CREAM, SUB, action, head, txt
 from ink import INK, LIME, WHITE, box, color, dot, line
 from motion import ease
+from people import GUESTS, portrait
 
 
 def discord(c, t):
     c.clear(color("20212A"))
     txt(c, "#   dinner", 24, 105, 28)
-    avatar(c, 0, 46, 166, 24)
+    portrait(c, 0, 46, 166, 24)
     txt(c, "Mia", 84, 159, 18, WHITE, "b")
     txt(c, "/liive Otto"[: round(11 * ease(t, 124, 146))], 83, 187, 22, "B4BAFF")
     ui = ease(t, 141, 160)
@@ -94,14 +95,14 @@ def telegram(c, t):
 
 def cart(c, t):
     head(c, "Otto Nice", "Shared cart")
-    for i, name in enumerate(["Mia", "Sam"]):
+    for i, (name, _, note) in enumerate(GUESTS):
         y = 228 + 160 * i
-        avatar(c, i, 46, y, 22)
-        txt(c, name, 83, y + 7, 21)
+        portrait(c, i, 46, y, 22)
+        txt(c, name, 90, y + 7, 21)
         txt(c, "€12", 353, y + 7, 22, LIME, "title", 1)
         disc(c, 65, y + 79, 78, i * 65)
         txt(c, "Margherita", 122, y + 72, 24)
-        txt(c, ["Classic", "Extra basil"][i], 123, y + 104, 18, LIME if i else SUB, "m")
+        txt(c, note, 123, y + 104, 18, LIME if i else SUB, "m")
     txt(c, "Delivery", 25, 605, 20, SUB)
     txt(c, "€3", 352, 605, 21, WHITE, "m", 1)
     txt(c, "Total", 24, 674, 31)

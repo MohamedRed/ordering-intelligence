@@ -6,7 +6,6 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
-from call import LINES, speech
 from graphics import TYPED
 from recordings import DURATION, SR, F, fade, recording
 
@@ -28,8 +27,8 @@ def music():
     assert cursor == DURATION
     muted = signal.sosfilt(signal.butter(2, 850, fs=SR, output="sos"), track, axis=0)
     for start, down, up, end, amt in [
-        (0, 1, 12, 37, 0.36),
-        (36, 46, 222, 240, 0.58),
+        (92, 99, 107, 115, 0.55),
+        (168, 174, 179, 188, 0.48),
         (264, 271, 282, 300, 0.60),
         (562, 576, 607, 627, 0.45),
         (682, 692, 710, 735, 0.52),
@@ -43,7 +42,6 @@ def music():
         z = np.interp(np.arange(start * F, end * F) / F, [start, down, up, end], [0, amt, amt, 0])[:, None]
         track[s] = track[s] * (1 - z) + muted[s] * 0.62 * z
     track[-SR:] *= fade(SR)[::-1]
-    track *= np.interp(np.arange(DURATION) / F, [0, 34, 44, 219, 238], [1, 1, 0.31, 0.31, 1])[:, None]
     return track * 0.32
 
 
@@ -68,11 +66,16 @@ def effects():
         fx[a:b] += audio[: b - a, None] * np.sqrt([1 - pan, 1 + pan])
 
     # Phone, scan passes, kitchen, courier and the two boxes touching down.
-    for t in [2, 20]:
-        hit(t, 1350, 0.117, 1.08, 0, 0.47)
+    hit(0, 2356, 0.105, 0.86)
+    hit(14, 1489, 0.065, 1.67, 0, 0.77, 0.2)
+    hit(30, 2577, 0.09, 1.12)
+    hit(54, 2577, 0.12)
+    hit(107, 2356, 0.12, 1.08)
+    hit(143, 2577, 0.11, 1.19)
+    hit(181, 1791, 0.084, 1.4, 0, 0.6)
     hit(42, 2577, 0.11)
     hit(240, 2380, 0.113, 1.1, -0.05, 0.48)
-    hit(271, 1433, 0.145, 0.94, 0.2)
+    hit(286, 1433, 0.145, 0.94, 0.2)
     hit(300, 2380, 0.104, 1.23, -0.2, 0.33)
     hit(864, 2380, 0.137, 0.96, 0, 0.51)
     hit(930, 444, 0.049, 1, 0, 2.4)
@@ -93,10 +96,10 @@ def effects():
                     0.18 * (2 * i / len(text) - 1),
                     0.11,
                 )
-    for t in [245, 319, 409, 516, 579, 747, 843, 938, 1068, 1149, 1215, 1458]:
+    for t in [2, 49, 63, 116, 181, 245, 319, 409, 516, 579, 747, 843, 938, 1068, 1149, 1215, 1458]:
         for i in range(3):
             hit(t + 2 * i, 1125 if i != 1 else 2541, 0.076 - 0.007 * i, 1 + 0.12 * i, -0.11 + 0.09 * i, 0.1)
-    for t in [266, 271, 276, 350, 514, 573, 608, 693, 752, 778, 1004, 1146, 1183, 1210, 1449]:
+    for t in [265, 269, 273, 277, 350, 514, 573, 608, 693, 752, 778, 1004, 1146, 1183, 1210, 1449]:
         hit(t, 2577, 0.116, 0.86 + (t % 5) * 0.13, 0.06)
     for t in [206, 407, 413, 540, 660, 697, 795, 862, 932, 1265]:
         hit(t, 2356, 0.113, 0.89 + t % 5 * 0.11, -0.05)
@@ -120,10 +123,6 @@ def effects():
         (1438, 1.2),
     ]:
         hit(t, 1489, 0.07, rate, 0, 1.39, 0.37 / rate)
-    for start, name in LINES:
-        voice = signal.sosfilt(signal.butter(2, 100, "highpass", fs=SR, output="sos"), speech(name))
-        voice *= 0.089 / np.sqrt(np.mean(voice**2))
-        fx[start * F : start * F + len(voice)] += (0.35 * np.tanh(voice / 0.35))[:, None]
     return fx
 
 
@@ -136,7 +135,7 @@ def arrange():
     print("Premaster peak", np.max(abs(track)))
     if np.max(abs(track)) > 0.89:
         raise ValueError("Insufficient headroom")
-    wavfile.write(".work/Service.wav", SR, track.astype(np.float32))
+    wavfile.write(".work/Origins.wav", SR, track.astype(np.float32))
 
 
 if __name__ == "__main__":

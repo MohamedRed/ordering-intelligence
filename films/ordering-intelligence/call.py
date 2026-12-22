@@ -1,11 +1,6 @@
-"""Two synthetic speakers. Their audio drives both waveform and subtitle timing."""
+"""Beat-synced kinetic opening and the text of Jo’s phone order."""
 
-from functools import lru_cache
 from math import pi, sin
-
-import numpy as np
-from scipy.io import wavfile
-from scipy.signal import resample_poly
 
 from art import mark, shade
 from components import BG, CREAM, txt
@@ -13,36 +8,15 @@ from graphics import light, words
 from ink import INK, LIME, WHITE, box, color, dot, line
 from motion import ease
 
-LINES = [(45, "welcome"), (106, "order"), (181, "ready")]
-
-
-@lru_cache(None)
-def speech(name):
-    rate, a = wavfile.read(f"assets/voices/{name}.wav")
-    assert rate == 24000
-    audio = resample_poly(a.astype(float) / 32768, 2, 1)
-    return audio
-
-
-@lru_cache(None)
-def envelope():
-    mono = np.zeros(240 * 1600)
-    for start, name in LINES:
-        a = speech(name)
-        mono[start * 1600 : start * 1600 + len(a)] = a
-    return np.sqrt(np.mean(mono.reshape((-1, 400)) ** 2, axis=1))
-
 
 def wave(c, t, x, y, w, h, col, n=49):
-    signal = envelope()
+    pulse = (1 + sin(2 * pi * t / 15 + pi / 2)) / 2
     for i in range(n):
         u = i / (n - 1)
-        if t < 45:
-            peak = 0.65 * abs(sin(16 * u + t * 0.24) * sin(t * 0.105 + u * 6)) + 0.15
-        else:
-            k = int(t * 4 + (u - 0.5) * 57)
-            peak = min(1, np.mean(signal[max(0, k - 2) : k + 2]) * 4) if 0 <= k < len(signal) else 0
-        v = w / n * 0.53 + h * (0.15 + 0.85 * sin(pi * u) ** 0.94) * peak
+        peak = (0.31 + 0.48 * pulse + 0.19 * sin(9 * u + t * 0.2)) * abs(
+            sin(16 * u + t * 0.16) * sin(5 * u - t * 0.11)
+        )
+        v = w / n * 0.55 + h * sin(pi * u) * peak
         box(c, x + i * w / n, y - v / 2, w * 0.55 / n, v, w * 0.27 / n, col)
 
 
@@ -52,7 +26,7 @@ def voice(c, t):
     )
     mark(c, 192, 110, 65, LIME)
     txt(c, "Otto Nice", 192, 194, 44, WHITE, "title", 0.5)
-    txt(c, "AI voice ordering", 192, 228, 17, CREAM, "m", 0.5)
+    txt(c, "Jo   /   Phone order", 192, 228, 17, CREAM, "m", 0.5)
     wave(c, t, 40, 320, 304, 121, LIME)
     for i, (msg, start) in enumerate(
         [
@@ -67,19 +41,19 @@ def voice(c, t):
             txt(c, msg[: round(v * len(msg))], 28, 454 + 57 * i, 32, LIME if i in [0, 3] else WHITE)
     if t >= 206:
         box(c, 27, 691, 330, 74, 38, LIME)
-        txt(c, "Pickup   /   #043", 192, 737, 23, INK, "title", 0.5)
+        txt(c, "Jo   /   Pickup   /   #043", 192, 737, 23, INK, "title", 0.5)
     else:
         dot(c, 192, 733, 34, "FD492C")
         line(c, [(178, 735), (182, 729), (202, 729), (206, 735)], WHITE, 5)
 
 
-def ring(c, t):
-    light(c, t, 4)
+def hook(c, t):
+    c.clear(color(LIME))
     z = ease(t, 32, 45)
     c.save()
-    c.translate(960, 540 - 840 * z * z)
-    wave(c, t, -601, -38, 1202, 366, LIME, 85)
-    words(c, t, 0, 0, 275, 112, "Incoming call", WHITE, "title", 0.5, "spread", 10)
+    c.translate(960, 540 - 1050 * z * z)
+    wave(c, t, -380, -285, 760, 186, INK, 49)
+    words(c, t, -3, 0, 200, 383, "Hungry?", INK, "heavy", 0.5, "roll", 11)
     c.restore()
 
 
@@ -91,7 +65,7 @@ def phone(c, t):
     c.translate(-1140 * ease(t, 216, 234) ** 2, 0)
     words(c, t, 45, 119, 367, 87, "AI voice ordering", WHITE, "thin")
     for start, end, a, b in [
-        (54, 107, "What can", "I get you?"),
+        (54, 107, "Jo calls", "Otto."),
         (107, 181, "One Margherita", "Pickup."),
         (181, 239, "Ready in", "12 min."),
     ]:

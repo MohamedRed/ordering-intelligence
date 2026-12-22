@@ -59,18 +59,18 @@ def build():
             for prop in ("location", "rotation_euler"):
                 o.keyframe_insert(prop, frame=frame)
     scene.frame_set(1410)
-    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "Packages.blend"), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "Origins-Packages.blend"), compress=True)
 
 
 def render(indices):
-    bpy.ops.wm.open_mainfile(filepath=str(ROOT / "Packages.blend"))
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT / "Origins-Packages.blend"))
     s = bpy.context.scene
     s.render.image_settings.file_format = "JPEG"
     s.render.image_settings.quality = 96
-    (ROOT / ".work/cartons").mkdir(exist_ok=True)
+    (ROOT / ".work/origins-boxes").mkdir(exist_ok=True)
     for frame in indices:
         s.frame_set(frame + 1)
-        s.render.filepath = str(ROOT / f".work/cartons/{frame}.jpg")
+        s.render.filepath = str(ROOT / f".work/origins-boxes/{frame}.jpg")
         bpy.ops.render.render(write_still=True)
 
 

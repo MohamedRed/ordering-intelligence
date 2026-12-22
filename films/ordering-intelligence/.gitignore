@@ -11,4 +11,6 @@ __pycache__/
 /Extra-Basil.blend
 /Service.blend
 /Packages.blend
-!/assets/voices/*.wav
+/Origins.blend
+/Origins-Packages.blend
+/Origins-Menu.blend

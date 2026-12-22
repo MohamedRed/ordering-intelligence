@@ -6,9 +6,11 @@ import numpy as np
 import skia as sk
 
 from art import mark, photo, shade
+from branding import logo
 from components import BG, CARD, CREAM, RED, SUB, action, head, txt
 from ink import INK, LIME, WHITE, box, color, dot, line, paint
 from motion import ease
+from people import GUESTS, pair
 
 
 def queue(c, t):
@@ -20,13 +22,15 @@ def queue(c, t):
     txt(c, "Group", 340, 306, 19, INK, "m", 1)
     txt(c, "1   Margherita", 39, 367, 23, INK)
     txt(c, "1   Margherita", 39, 406, 23, INK)
-    txt(c, "Mia", 337, 367, 17, INK, "m", 1)
-    txt(c, "Sam", 337, 406, 17, INK, "m", 1)
+    for i, (name, channel, note) in enumerate(GUESTS):
+        y = 367 + 39 * i
+        logo(c, channel, 270, y - 7, 26)
+        txt(c, name, 340, y, 18, INK, "m", 1)
     box(c, 64, 416, 142, 36, 18, RED)
     txt(c, "Extra basil", 135, 440, 19, WHITE, "b", 0.5)
     txt(c, "Delivery", 40, 492, 17, INK, "m")
     txt(c, "€27   Paid", 339, 492, 17, INK, "m", 1)
-    for i, (source, method) in enumerate([("AI call", "Pickup"), ("App", "Delivery")]):
+    for i, (source, method) in enumerate([("Jo • AI call", "Pickup"), ("App", "Delivery")]):
         y = 538 + 79 * i
         box(c, 20, y, 344, 68, 21, CARD)
         txt(c, f"#{43 + i:03d}", 36, y + 43, 24)
@@ -44,6 +48,7 @@ def dispatch(c, t):
     txt(c, "Luca   /   Scooter" if delivery else "Jo   /   Counter", 26, 581, 27)
     txt(c, "2 Margheritas" if delivery else "1 Margherita", 26, 622, 20, SUB, "m")
     if delivery:
+        pair(c, 274, 597, 24)
         txt(c, "One with extra basil", 26, 657, 18, SUB, "m")
     done = t >= 1117
     action(c, ("Driver assigned" if done else "Assign driver") if delivery else "Notify Jo", done)
@@ -107,6 +112,7 @@ def tracking(c, t):
     dot(c, *p, 6, INK)
     box(c, 12, 460, 360, 351, 32, BG)
     txt(c, "Otto Nice    /    #042", 31, 515, 19, LIME, "m")
+    pair(c, 284, 509, 23)
     txt(c, "Delivered" if z == 1 else "On the way", 28, 587, 48)
     txt(c, "19:42" if z == 1 else "Arriving at 19:42", 31, 632, 22, SUB)
     txt(c, "2 Margheritas   /   €27", 31, 677, 18, WHITE, "m")

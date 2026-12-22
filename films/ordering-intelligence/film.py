@@ -14,7 +14,7 @@ import scan
 from ink import END, FPS, H, W, pixels
 
 CUTS = [
-    (45, call.ring),
+    (45, call.hook),
     (240, call.phone),
     (300, scan.paper),
     (390, scan.prices),
@@ -39,7 +39,7 @@ def draw(t):
 
 
 def encode():
-    movie = ".work/Picture-Service.mp4"
+    movie = ".work/Picture-Origins.mp4"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -72,8 +72,8 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Service • Ordering Intelligence | Liive Studio",
-        ".work/cut-Service.mp4",
+        "title=Origins • Ordering Intelligence | Liive Studio",
+        ".work/cut-Origins.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(END):
@@ -83,7 +83,7 @@ def encode():
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Service.mp4").replace(movie)
+    Path(".work/cut-Origins.mp4").replace(movie)
 
 
 if __name__ == "__main__":

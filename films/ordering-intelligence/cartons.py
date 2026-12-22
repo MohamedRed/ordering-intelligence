@@ -6,7 +6,9 @@ from pathlib import Path
 import bpy
 import skia as sk
 
+from branding import logo
 from ink import INK, LIME, box, color, label
+from people import GUESTS
 
 
 def artwork(i, tag):
@@ -15,9 +17,11 @@ def artwork(i, tag):
     if tag:
         c.clear(color(LIME if i else INK))
         col = INK if i else "FFFFFF"
-        label(c, ["Mia", "Sam"][i], 46, 150, 144, col, "b", 0, -7)
-        label(c, "#042", 947, 135, 83, col, "title", 1, -3)
-        label(c, ["Classic", "Extra basil"][i], 49, 288, 105, col, "title", 0, -4)
+        guest, channel, preference = GUESTS[i]
+        logo(c, channel, 159, 174, 232)
+        label(c, guest, 324, 150, 144, col, "b", 0, -7)
+        label(c, "#042", 947, 135, 78, col, "title", 1, -3)
+        label(c, preference, 326, 283, 102, col, "title", 0, -4)
     else:
         paper, ink = ("ED3417", "FFF5E3") if not i else ("FFF2DA", "DE2F13")
         c.clear(color(paper))
@@ -91,8 +95,8 @@ def carton(i):
     for tag in (False, True):
         bpy.ops.mesh.primitive_plane_add(size=1)
         name = "Order slip" if tag else "Screen print"
-        o = part(name, (0.895, -0.93, 0.515) if tag else (0, 0, 0.5116), material(name, file=artwork(i, tag)))
-        o.scale = (1.65, 0.574, 1) if tag else (3.956, 3.956, 1)
+        o = part(name, (0.678, -0.93, 0.515) if tag else (0, 0, 0.5116), material(name, file=artwork(i, tag)))
+        o.scale = (2.04, 0.71, 1) if tag else (3.956, 3.956, 1)
         if tag:
             o.rotation_euler.z = math.radians(-6 if i else 4)
     return root

@@ -1,27 +1,28 @@
 """Message, group invitation and social ordering."""
 
-from art import avatar, shade
+from art import shade
 from branding import logo
 from graphics import light, out, words
 from ink import INK, LIME, WHITE, box, color, dot, label
 from motion import ease, fan_pose
 from optics import handset
+from people import portrait
 
 
 def host(c, t):
     light(c, t, 3)
     c.save()
     c.translate(0, -1060 * ease(t, 561, 583) ** 2)
-    logo(c, "discord", 196, 257, 145 * out(t, 511, 13))
-    words(c, t, 512, 121, 441, 117, "Group order", WHITE, "thin")
+    portrait(c, 0, 204, 234, 83 * out(t, 511, 13))
+    words(c, t, 512, 121, 441, 105, "Mia’s group order", WHITE, "thin")
     words(c, t, 520, 122, 614, 110, "on", WHITE, "thin")
     words(c, t, 531, 282, 614, 162, "Discord", LIME)
     c.restore()
     if t >= 576:
         c.save()
         c.translate(-1150 * ease(t, 632, 652) ** 2, 0)
-        logo(c, "whatsapp", 194, 247, 145 * out(t, 576, 13))
-        words(c, t, 577, 121, 433, 134, "Invite via", WHITE, "thin")
+        portrait(c, 1, 204, 233, 83 * out(t, 576, 13))
+        words(c, t, 577, 121, 433, 110, "Invite Sam via", WHITE, "thin")
         words(c, t, 599, 114, 622, 171, "WhatsApp", LIME)
         c.restore()
     handset(c, t)
@@ -36,8 +37,7 @@ def invitation(c, t):
     c.save()
     c.translate(886, 474 + 516 * (1 - q) - 121 * ease(t, 687, 710))
     c.scale(0.69 + 0.31 * q, 0.69 + 0.31 * q)
-    avatar(c, 0, -511, -100, 86)
-    logo(c, "whatsapp", -450, -33, 66)
+    portrait(c, 0, -511, -100, 86)
     box(c, -392, -192, 1002, 384, 85, WHITE)
     label(c, "Mia", -327, -88, 56, "136749", "b", 0, -1)
     label(c, "Join my order at Otto?", -326, 8, 88, INK, "title", 0, -4)
@@ -55,7 +55,7 @@ def invitation(c, t):
         c.save()
         c.translate(1214 + 670 * (1 - v) ** 2, 728)
         box(c, -313, -118, 560, 236, 81, "BBF9BD")
-        avatar(c, 1, 364, -23, 86)
+        portrait(c, 1, 364, -23, 86)
         label(c, "Sam", -252, -28, 50, "0B5140", "b", 0, -1)
         words(c, t, 709, -255, 71, 99, "I’m in!", INK)
         c.restore()
