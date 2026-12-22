@@ -11,7 +11,7 @@ from edit import EDIT, source_frame
 from ink import END, FPS, H, W
 from motion import frames, screen_corners
 
-movie = sys.argv[1] if len(sys.argv) > 1 else "Riviera.mp4"
+movie = sys.argv[1] if len(sys.argv) > 1 else "Ensemble.mp4"
 
 
 def streams():

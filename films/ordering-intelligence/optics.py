@@ -22,7 +22,7 @@ def retina(ui, t):
 
 @lru_cache(6)
 def phone(t):
-    im = sk.Image.open(f".work/Riviera/{t:04}.png")
+    im = sk.Image.open(f".work/Ensemble/{t:04}.png")
     return im.makeRasterImage()
 
 
@@ -65,7 +65,18 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
     if ui == "cart":
         key = 646
     target = sk.Rect.MakeWH(384, 829)
-    if 1192 < t < 1210:
+    if 725 < t < 742:
+        # Keep the status bar and restaurant lockup fixed during navigation.
+        stride = 384 * ease(t, 725, 742)
+        c.drawImageRect(retina("host", 259), target, mipmap)
+        c.save()
+        c.clipRect(sk.Rect.MakeLTRB(0, 114, 384, 808), True)
+        c.translate(-stride, 0)
+        c.drawImageRect(retina("host", 259), target, mipmap)
+        c.translate(384, 0)
+        c.drawImageRect(retina("cart", 646), target, mipmap)
+        c.restore()
+    elif 1192 < t < 1210:
         offset = 829 * ease(t, 1192, 1210)
         c.drawImageRect(retina("dispatch", 1132), target, mipmap)
         c.save()

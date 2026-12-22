@@ -1,9 +1,8 @@
 """Continuing the sentence across cuts on the same stage as the product."""
 
-from graphics import out, words
+from graphics import words
 from ink import WHITE
 from motion import ease
-from people import portrait
 from studio import CHERRY, OXIDE, PAPER
 
 
@@ -34,26 +33,14 @@ def phone(c, t):
 
 
 def chat(c, t):
-    a = ease(t, 406, 429)
+    a = ease(t, 405, 424)
     c.save()
-    c.translate(-1290 * a * a, 0)
-    words(c, t, 384, 939, 604, 184, "Or in", OXIDE, "thin", 1, "spread", 10)
+    c.translate(0, -810 * a * a)
+    words(c, t, 384, 960, 413, 144, "Or in", PAPER, "thin", 0.5, "spread", 9)
     c.restore()
     c.save()
-    c.translate(1302 * a * a, 0)
-    words(c, t, 389, 981, 604, 184, "chat.", CHERRY, "title", 0, "rise", 9)
-    c.restore()
-
-
-def together(c, t):
-    a = ease(t, 529, 550)
-    c.save()
-    c.translate(0, -1100 * a * a)
-    words(c, t, 503, 927, 495, 154, "Ordering", OXIDE, "thin", 1, "spread", 12)
-    words(c, t, 509, 805, 681, 219, "together?", CHERRY, "title", 0, "rise", 12)
-    for i in (0, 1):
-        k = out(t, 505 + 4 * i, 12)
-        portrait(c, i, 1036 + i * 168, 439 + 80 * (1 - k), 63 * k)
+    c.translate(0, 1080 * a * a)
+    words(c, t, 389, 951, 746, 425, "chat.", WHITE, "title", 0.5, "rise", 10)
     c.restore()
 
 
@@ -79,7 +66,7 @@ def routes(c, t):
     c.restore()
 
 
-BRIDGES = [(173, 227, phone), (384, 429, chat), (503, 550, together), (949, 1000, ticket), (1058, 1121, routes)]
+BRIDGES = [(173, 227, phone), (384, 429, chat), (949, 1000, ticket), (1058, 1121, routes)]
 
 
 def overlay(c, t):

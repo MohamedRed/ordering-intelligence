@@ -8,7 +8,9 @@ import skia as sk
 
 import call
 import delivery
+import horizon
 import opening
+import payment
 import restaurant
 import scan
 from edit import EDIT, source_frame
@@ -27,7 +29,7 @@ SHOTS = {
         opening.host,
         opening.invitation,
         restaurant.cart,
-        restaurant.split,
+        payment.split,
         restaurant.kitchen,
         delivery.dispatch,
         delivery.tracking,
@@ -41,7 +43,10 @@ def draw(t):
     surface = sk.Surface(W, H)
     c = surface.getCanvas()
     stage(c, t)
-    environment(c, t)
+    if not 402 <= t < 932:
+        environment(c, t)
+    if 383 <= t < 948:
+        horizon.light(c, t)
     name = EDIT[t].name
     source = source_frame(t)
     if name in SHOTS:
@@ -51,8 +56,7 @@ def draw(t):
     return surface
 
 
-def encode():
-    movie = ".work/Picture-Riviera.mp4"
+def encode(start=0, stop=END, movie=".work/Picture-Ensemble.mp4"):
     args = [
         "ffmpeg",
         "-loglevel",
@@ -85,11 +89,11 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Riviera • Ordering Intelligence | Liive Studio",
-        ".work/cut-Riviera.mp4",
+        "title=Ensemble • Ordering Intelligence | Liive Studio",
+        ".work/cut-Ensemble.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
-        for t in range(END):
+        for t in range(start, stop):
             frame = pixels(draw(t))
             if frame[:, :, 3].min() != 255:
                 raise ValueError(f"Uncovered pixels at {t}")
@@ -99,7 +103,7 @@ def encode():
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Riviera.mp4").replace(movie)
+    Path(".work/cut-Ensemble.mp4").replace(movie)
 
 
 if __name__ == "__main__":

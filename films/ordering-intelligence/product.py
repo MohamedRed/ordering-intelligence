@@ -12,7 +12,7 @@ from softbox import rig as light_rig
 
 root = Path.cwd()
 base = root / "assets/Handset.blend"
-out = root / "Riviera.blend"
+out = root / "Ensemble.blend"
 
 
 def interface(pack):
@@ -51,7 +51,7 @@ def interface(pack):
 def build(pack=True):
     bpy.ops.wm.open_mainfile(filepath=str(base))
     scene = bpy.context.scene
-    scene.name = "Riviera • devices"
+    scene.name = "Ensemble • devices"
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 4
     scene.cycles.max_bounces = 0
@@ -115,14 +115,13 @@ def load_saved():
 
 def render_frames(indices):
     scene = bpy.context.scene
-    scene.render.use_border = True
     for t in indices:
-        dest = root / f".work/Riviera/{t:04}.png"
+        dest = root / f".work/Ensemble/{t:04}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         scene.frame_set(t + 1)
         # The glass outline excludes the underside, speakers and charging port.
         # At grazing angles the full camera gate must include those faces.
-        scene.render.use_border = abs(frames[t][4]) < 40 and frames[t][3] < 1550
+        scene.render.use_border = bool(abs(frames[t][4]) < 40 and frames[t][3] < 1550)
         quad = project(t, 425, 880) / [W, H]
         low, high = quad.min(0) - 0.08, quad.max(0) + 0.08
         scene.render.border_min_x = max(0, low[0])

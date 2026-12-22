@@ -37,7 +37,7 @@ def deliver(master):
     original = picture(master)
     title = "Deep Urban"
     arrange()
-    target = Path("Riviera.mp4")
+    target = Path("Ensemble.mp4")
     tmp = Path(".work") / target.name
     subprocess.run(
         [
@@ -48,7 +48,7 @@ def deliver(master):
             "-i",
             master,
             "-i",
-            ".work/Riviera.wav",
+            ".work/Ensemble.wav",
             "-map",
             "0:v:0",
             "-map",
@@ -62,7 +62,7 @@ def deliver(master):
             "-metadata:s:a:0",
             f"handler_name={title} • Eugenio Mininni",
             "-metadata",
-            "title=Riviera • Ordering Intelligence | Liive Studio",
+            "title=Ensemble • Ordering Intelligence | Liive Studio",
             "-metadata",
             f"comment=Music: {title} by Eugenio Mininni via Mixkit",
             "-movflags",
@@ -78,4 +78,4 @@ def deliver(master):
 
 
 if __name__ == "__main__":
-    deliver(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".work/Picture-Riviera.mp4"))
+    deliver(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".work/Picture-Ensemble.mp4"))
