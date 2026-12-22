@@ -14,7 +14,7 @@ TYPED = {
     599: ("WhatsApp", [599, 601, 603, 605, 607, 609, 611, 613]),
     709: ("I’m in!", [709, 710, 712, 713, 714, 716, 718]),
     793: ("Extra basil", [793, 795, 797, 798, 799, 800, 802, 804, 806, 808, 810]),
-    971: ("Extra basil", [971, 972, 974, 976, 978, 979, 980, 982, 985, 987, 989]),
+    958: ("Extra basil", [958, 959, 961, 962, 963, 964, 965, 967, 969, 971, 972]),
     1270: ("Delivered.", [1270, 1272, 1274, 1275, 1277, 1278, 1279, 1281, 1284, 1286]),
 }
 
@@ -28,7 +28,8 @@ def words(c, t, start, x, y, size, text, col=WHITE, face="title", align=0, mode=
         return
     track = -0.046 * size
     ft = font(face, size)
-    x -= (ft.measureText(text) + track * (len(text) - 1)) * align
+    extra = 0.078 * size
+    x -= (ft.measureText(text) + track * (len(text) - 1) + extra * text.count(" ")) * align
     if start in TYPED:
         assert text == TYPED[start][0] and len(text) == len(TYPED[start][1])
     for i, ch in enumerate(text):
@@ -52,7 +53,7 @@ def words(c, t, start, x, y, size, text, col=WHITE, face="title", align=0, mode=
                 c.rotate(-24 * (1 - a), w / 2, -0.3 * size)
             c.drawString(ch, 0, 0, ft, paint(col, min(1, a * 1.9)))
             c.restore()
-        x += w + track
+        x += w + track + (extra if ch == " " else 0)
 
 
 def light(c, t, style):

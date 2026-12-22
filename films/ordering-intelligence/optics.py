@@ -8,7 +8,7 @@ import skia as sk
 from art import linear, mipmap, shade
 from ink import WHITE, color, paint
 from interface import screen
-from motion import frames, project
+from motion import ease, frames, project
 
 
 @lru_cache(5)
@@ -22,7 +22,7 @@ def retina(ui, t):
 
 @lru_cache(6)
 def phone(t):
-    im = sk.Image.open(f".work/Service/{t:04}.png")
+    im = sk.Image.open(f".work/One-Menu/{t:04}.png")
     return im.makeRasterImage()
 
 
@@ -64,7 +64,16 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
         key = 806
     if ui == "cart":
         key = 646
-    c.drawImageRect(retina(ui, key), sk.Rect.MakeWH(384, 829), mipmap)
+    target = sk.Rect.MakeWH(384, 829)
+    if 1192 < t < 1210:
+        offset = 829 * ease(t, 1192, 1210)
+        c.drawImageRect(retina("dispatch", 1132), target, mipmap)
+        c.save()
+        c.clipRect(sk.Rect.MakeLTRB(0, 829 - offset, 384, 829), True)
+        c.drawImageRect(retina("tracking", max(1200, t)), target, mipmap)
+        c.restore()
+    else:
+        c.drawImageRect(retina(ui, key), target, mipmap)
     # Softbox reflection travelling across the curved glass.
     a = frames[t][5]
     x = 118 + a * 9 + 51 * np.sin(t * 0.075)

@@ -10,17 +10,41 @@ from motion import ease
 from trattoria import DISHES
 
 
+def headline(c, t):
+    # The first word turns over while “menu.” travels into the scan shot.
+    move = ease(t, 225, 253)
+    x = 960 - 542 * move
+    size = 1.46 - 0.46 * move
+    c.save()
+    c.translate(x - 1130 * ease(t, 285, 300) ** 2, 558)
+    c.scale(size, size)
+    c.clipRect(sk.Rect.MakeXYWH(-750, -262, 1500, 215))
+    if t < 241:
+        words(c, t, 193, 0, -92 - 216 * ease(t, 225, 241), 171, "One", WHITE, "title", 0.5, "roll", 10)
+    words(c, t, 228, 0, -92 + 224 * (1 - ease(t, 228, 247)), 161, "Scan the", WHITE, "title", 0.5, span=9)
+    c.restore()
+    c.save()
+    c.translate(x - 1130 * ease(t, 285, 300) ** 2, 558)
+    c.scale(size, size)
+    words(c, t, 201, 0, 147, 222, "menu.", LIME, "title", 0.5, "roll", 11)
+    c.restore()
+
+
+def menu_title(c, t):
+    light(c, t + 195, 4)
+    headline(c, t + 195)
+
+
 def paper(c, t):
     light(c, t, 4)
+    headline(c, t)
     c.save()
-    c.translate(-1130 * ease(t, 285, 300) ** 2, 0)
-    words(c, t, 240, 127, 466, 171, "Scan the", WHITE, span=10)
-    words(c, t, 245, 120, 705, 222, "menu.", LIME, "title", 0, "roll", 11)
-    c.restore()
+    c.translate(970 * (1 - ease(t, 239, 253)) ** 2, 0)
     card = sk.Image.open(f".work/menu/{t}.png")
     shadow = sk.ImageFilters.DropShadowOnly(16, 27, 28, 28, color("140501", 0.48))
     c.drawImage(card, 0, 0, sk.SamplingOptions(), sk.Paint(ImageFilter=shadow))
     c.drawImage(card, 0, 0)
+    c.restore()
     opacity = ease(t, 251, 257) * (1 - ease(t, 284, 289))
     if not opacity:
         return

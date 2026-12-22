@@ -1,16 +1,18 @@
-# Origins
+# One Menu
 
-A 50-second Ordering Intelligence concept film by Liive Studio. Jo phones in a pickup order. Mia starts a shared cart on Discord, and Sam joins through a WhatsApp link. Their platform marks stay with their portraits, the kitchen ticket and the two delivery labels. Two orders meet in the same kitchen, one for pickup and one for delivery.
+A 50-second Ordering Intelligence concept film by Liive Studio. Otto scans a printed menu and publishes it. Customers see two ways to order from that same menu. Jo phones in a pickup order. Mia starts a shared cart on Discord, and Sam joins through a WhatsApp link. Their platform marks stay with their portraits, the kitchen ticket and the two delivery labels. Two orders meet in the same kitchen, one for pickup and one for delivery.
 
-The 1920 × 1080 master runs at 30 fps with a 48 kHz stereo mix. Each beat spans 15 frames. The opening waveform pulses in time with the music. An animated transcript shows how the AI handles a call. The mix contains music and sound effects only. The scan, transcripts, letter animation and route are drawn per frame. The handset, curved menu card and two printed cartons are Blender geometry. Photography is confined to thumbnails, product cards and avatars.
+The 1920 × 1080 master runs at 30 fps with a 48 kHz stereo mix. Each beat spans 15 frames. The phone title’s waveform pulses in time with the music. An animated transcript shows how the AI handles a call. The mix contains music and sound effects only. The scan, transcripts, letter animation and route are drawn per frame. The handset, curved menu card and two printed cartons are Blender geometry. Photography is confined to thumbnails, product cards and avatars.
 
 Otto, its menu, the screens, the map, the customers and the transactions are illustrative. No account, live call, charge or dispatch was used. The [scope notes](Scope.md) explain the product design and the limits of each channel.
 
 ## Editing
 
-The local archive contains three editable Blender scenes. `Origins.blend` holds the handset, camera, lighting and eight packed screen previews. `Origins-Menu.blend` holds the curved menu mesh and its packed print texture. `Origins-Packages.blend` holds the animated cartons with packed label textures. The phone scene intentionally has gaps where the final film cuts away. Python assembles the complete film. Python frames start at 0 and Blender frames at 1.
+The local archive contains three editable Blender scenes. `One-Menu.blend` holds the handset, camera, lighting and eight packed screen previews. `Origins-Menu.blend` holds the curved menu mesh and its packed print texture. `Origins-Packages.blend` holds the animated cartons with packed label textures. The Blender files retain the source shot timings, with gaps between shots. Python assembles the film in its new order. To find an output frame in Blender, use the value of `edit.source_frame(t)` plus one. The standalone animated titles are drawn directly in Python.
 
-- `film.py` defines the shot order. `call.py`, `scan.py`, `opening.py`, `restaurant.py` and `delivery.py` draw the sequences.
+- `edit.py` defines the shot order. Each clip specifies its first output frame and, for footage, the first source frame to play. `output_frame` places source letter sounds back on the finished timeline.
+- `transitions.py` overlaps the shots with animated typography. The opening word change lives in `scan.py` so the same word stays on screen during the camera move.
+- `film.py` assembles the layers and rejects uncovered pixels. `call.py`, `scan.py`, `opening.py`, `restaurant.py` and `delivery.py` draw the sequences.
 - `motion.py` defines the camera path shared by Blender and the screen projection. Change handset motion here and rebuild the device scene to keep the glass and interface aligned.
 - `interface.py`, `guest.py` and `operations.py` compose the screens. `optics.py` projects them at 4× working resolution. The social montage uses three instances of the same animated housing with separate interfaces.
 - `people.py` pairs each guest with their entry channel and order preference. `branding.py` renders the platform marks.
@@ -38,7 +40,7 @@ python soundtrack.py
 python verify.py
 ```
 
-After rendering the geometry, use `python film.py 89 273 443 617 714 906 1002 1297 1415 1480` to inspect individual frames. For a new mix use `python soundtrack.py Origins.mp4` and verify the result. The picture-only export is `.work/Picture-Origins.mp4`.
+After rendering the geometry, use `python film.py 24 76 195 310 405 466 530 731 839 979 1097 1230 1415 1480` to inspect individual frames. For a new mix use `python soundtrack.py One-Menu.mp4` and verify the result. The picture-only export is `.work/Picture-One-Menu.mp4`.
 
 ## Credits and source assets
 

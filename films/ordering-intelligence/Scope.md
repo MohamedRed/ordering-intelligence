@@ -1,19 +1,20 @@
-# Origins
+# One Menu
 
-The opening call and the group delivery meet at the same restaurant. The shared order keeps one small detail intact from checkout to the box. Sam gets extra basil.
+Otto publishes one menu. Jo orders by phone, while Mia and Sam use a group chat. The kitchen sees both orders and keeps the extra basil on Sam’s pizza.
 
 ## The 50-second edit
 
 | Time | Story |
 | --- | --- |
-| 0–8 s | Music and kinetic type introduce Jo. An on-screen transcript turns the call for a Margherita into pickup ticket #043. |
-| 8–13 s | A cutaway shows how Otto builds the menu. A scan picks up four pizzas, their ingredients and their prices. The restaurant reviews the menu and publishes it. |
-| 13–17 s | Three separate storefronts appear on Snapchat, Discord and Telegram. |
-| 17–24.5 s | Mia starts a group order in Discord. She shares a WhatsApp invite with Sam, who joins her cart. |
-| 24.5–31 s | Two €12 pizzas and €3 for delivery. Each guest pays €13.50. |
-| 31–35 s | The kitchen sees the group ticket #042, the phone pickup #043 and an app ticket #044 in one queue. |
-| 35–44 s | Staff prepare #043 for collection and assign a courier to #042. The map updates until delivery at 19:42. |
-| 44–50 s | The printed labels pair Mia with Discord and Sam with WhatsApp. Both cartons belong to order #042. The product and studio names close the film. |
+| 0–5.5 s | “One menu.” becomes “Scan the menu.” Otto scans four pizzas, checks their prices and publishes them. |
+| 5.5–12.5 s | “Order by phone.” leads into Jo’s AI call. The transcript confirms a Margherita for pickup, order #043. |
+| 12.5–16.5 s | “Or in chat.” opens into storefronts on Snapchat, Discord and Telegram. |
+| 16.5–25.5 s | “Ordering together?” introduces Mia and Sam. Mia starts the order on Discord and shares the link through WhatsApp. |
+| 25.5–31.5 s | “One shared cart.” leads to split payment. Each guest pays €13.50 for a €12 pizza and half the €3 delivery fee. |
+| 31.5–35 s | Two payments become one kitchen ticket. The screen shows group order #042, phone pickup #043 and app order #044. |
+| 35–41 s | “Pickup or delivery?” opens into Jo’s pickup and Mia and Sam’s courier assignment. |
+| 41–45 s | The tracking map opens on the same phone. The route ends at 19:42. |
+| 45–50 s | Both boxes carry #042. The labels pair Mia with Discord and Sam with WhatsApp. The product and studio names close the film. |
 
 The voice ordering flow follows `docs/ai-ordering-platform-spec.md`. The printed menu sequence condenses the extraction and review steps in `docs/menu-ingestion-ocr.md`. The film makes no processing time or recognition accuracy claim. Location-specific price setup from the first edit is omitted to leave time for the split checkout.
 

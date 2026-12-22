@@ -11,35 +11,44 @@ import delivery
 import opening
 import restaurant
 import scan
+from edit import EDIT, source_frame
 from ink import END, FPS, H, W, pixels
+from transitions import overlay
 
-CUTS = [
-    (45, call.hook),
-    (240, call.phone),
-    (300, scan.paper),
-    (390, scan.prices),
-    (510, opening.channels),
-    (660, opening.host),
-    (735, opening.invitation),
-    (840, restaurant.cart),
-    (930, restaurant.split),
-    (1050, restaurant.kitchen),
-    (1200, delivery.dispatch),
-    (1320, delivery.tracking),
-    (1440, delivery.packages),
-    (END, delivery.signoff),
-]
+SHOTS = {
+    fn.__name__: fn
+    for fn in [
+        scan.menu_title,
+        scan.paper,
+        scan.prices,
+        call.phone,
+        opening.channels,
+        opening.host,
+        opening.invitation,
+        restaurant.cart,
+        restaurant.split,
+        restaurant.kitchen,
+        delivery.dispatch,
+        delivery.tracking,
+        delivery.packages,
+        delivery.signoff,
+    ]
+}
 
 
 def draw(t):
     surface = sk.Surface(W, H)
-    shot = next(fn for last, fn in CUTS if t < last)
-    shot(surface.getCanvas(), t)
+    c = surface.getCanvas()
+    name = EDIT[t].name
+    source = source_frame(t)
+    if name in SHOTS:
+        SHOTS[name](c, t if source is None else source)
+    overlay(c, t)
     return surface
 
 
 def encode():
-    movie = ".work/Picture-Origins.mp4"
+    movie = ".work/Picture-One-Menu.mp4"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -72,18 +81,21 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Origins • Ordering Intelligence | Liive Studio",
-        ".work/cut-Origins.mp4",
+        "title=One-Menu • Ordering Intelligence | Liive Studio",
+        ".work/cut-One-Menu.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(END):
-            p.stdin.write(pixels(draw(t)).data)
+            frame = pixels(draw(t))
+            if frame[:, :, 3].min() != 255:
+                raise ValueError(f"Uncovered pixels at {t}")
+            p.stdin.write(frame.data)
             if t % 30 == 0:
                 print(t, flush=True)
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Origins.mp4").replace(movie)
+    Path(".work/cut-One-Menu.mp4").replace(movie)
 
 
 if __name__ == "__main__":

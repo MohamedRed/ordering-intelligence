@@ -14,7 +14,7 @@ def host(c, t):
     c.save()
     c.translate(0, -1060 * ease(t, 561, 583) ** 2)
     portrait(c, 0, 204, 234, 83 * out(t, 511, 13))
-    words(c, t, 512, 121, 441, 105, "Mia’s group order", WHITE, "thin")
+    words(c, t, 512, 121, 441, 101, "Mia’s group order", WHITE, "thin")
     words(c, t, 520, 122, 614, 110, "on", WHITE, "thin")
     words(c, t, 531, 282, 614, 162, "Discord", LIME)
     c.restore()

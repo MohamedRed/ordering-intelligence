@@ -7,10 +7,11 @@ import sys
 import cv2 as cv
 import numpy as np
 
+from edit import source_frame
 from ink import END, FPS, H, W
 from motion import frames, screen_corners
 
-movie = sys.argv[1] if len(sys.argv) > 1 else "Origins.mp4"
+movie = sys.argv[1] if len(sys.argv) > 1 else "One-Menu.mp4"
 
 
 def streams():
@@ -32,13 +33,13 @@ def streams():
 
 # Per-shot static areas. Animated map and interaction regions are excluded.
 HOLDS = {
-    "voice": (66, 215, 65, 240),
-    "menu": (325, 379, 75, 680),
+    "voice": (66, 211, 65, 240),
+    "menu": (325, 360, 75, 680),
     "host": (610, 641, 64, 773),
-    "channel": (416, 480, 60, 730),
+    "channel": (416, 465, 60, 730),
     "cart": (754, 825, 65, 670),
-    "queue": (948, 1038, 62, 694),
-    "dispatch": (1160, 1198, 65, 688),
+    "queue": (948, 996, 62, 694),
+    "dispatch": (1160, 1192, 65, 688),
     "tracking": (1269, 1314, 80, 779),
 }
 
@@ -59,6 +60,7 @@ def check():
     for t in range(END):
         ok, bgr = cap.read()
         assert ok, t
+        t = source_frame(t)
         if t not in frames:
             continue
         key = frames[t][0]

@@ -36,25 +36,15 @@ def voice(c, t):
             ("Ready in 12 min.", 182),
         ]
     ):
-        v = ease(t, start, start + 24)
+        v = ease(t, start, start + (16 if i == 3 else 24))
         if v:
             txt(c, msg[: round(v * len(msg))], 28, 454 + 57 * i, 32, LIME if i in [0, 3] else WHITE)
-    if t >= 206:
+    if t >= 198:
         box(c, 27, 691, 330, 74, 38, LIME)
         txt(c, "Jo   /   Pickup   /   #043", 192, 737, 23, INK, "title", 0.5)
     else:
         dot(c, 192, 733, 34, "FD492C")
         line(c, [(178, 735), (182, 729), (202, 729), (206, 735)], WHITE, 5)
-
-
-def hook(c, t):
-    c.clear(color(LIME))
-    z = ease(t, 32, 45)
-    c.save()
-    c.translate(960, 540 - 1050 * z * z)
-    wave(c, t, -380, -285, 760, 186, INK, 49)
-    words(c, t, -3, 0, 200, 383, "Hungry?", INK, "heavy", 0.5, "roll", 11)
-    c.restore()
 
 
 def phone(c, t):
