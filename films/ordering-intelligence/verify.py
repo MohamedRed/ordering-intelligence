@@ -7,11 +7,11 @@ import sys
 import cv2 as cv
 import numpy as np
 
-from edit import source_frame
+from edit import EDIT, source_frame
 from ink import END, FPS, H, W
 from motion import frames, screen_corners
 
-movie = sys.argv[1] if len(sys.argv) > 1 else "One-Menu.mp4"
+movie = sys.argv[1] if len(sys.argv) > 1 else "Rosso.mp4"
 
 
 def streams():
@@ -38,7 +38,7 @@ HOLDS = {
     "host": (610, 641, 64, 773),
     "channel": (416, 465, 60, 730),
     "cart": (754, 825, 65, 670),
-    "queue": (948, 996, 62, 694),
+    "queue": (965, 996, 62, 694),
     "dispatch": (1160, 1192, 65, 688),
     "tracking": (1269, 1314, 80, 779),
 }
@@ -60,10 +60,11 @@ def check():
     for t in range(END):
         ok, bgr = cap.read()
         assert ok, t
-        t = source_frame(t)
-        if t not in frames:
+        key = EDIT[t].screen
+        if key is None:
             continue
-        key = frames[t][0]
+        t = source_frame(t)
+        assert frames[t][0] == key, (t, key)
         first, last, top, bottom = HOLDS[key]
         if first <= t < last:
             mat = cv.getPerspectiveTransform(screen_corners(t), dst)

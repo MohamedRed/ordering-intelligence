@@ -11,7 +11,7 @@ from motion import ease
 from trattoria import stock
 
 ROOT = Path.cwd()
-FILE = ROOT / "Origins-Menu.blend"
+FILE = ROOT / "Rosso-Menu.blend"
 
 
 def paper():
@@ -47,7 +47,7 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s = bpy.context.scene
     s.name = "Otto • menu scan"
-    s.frame_start, s.frame_end = 241, 300
+    s.frame_start, s.frame_end = 196, 300
     s.render.engine = "CYCLES"
     s.cycles.samples = 4
     s.cycles.max_bounces = 0
@@ -73,18 +73,24 @@ def build():
     bpy.ops.object.camera_add(location=(0, 0, 13))
     s.camera = bpy.context.object
     s.camera.data.lens = 53
-    for t in range(240, 300):
-        enter = ease(t, 238, 255)
+    # Start inches above the ink, then pull back to the scan distance.
+    for t in range(195, 300):
+        enter = ease(t, 195, 256)
         turn = ease(t, 246, 293)
         leave = ease(t, 288, 300)
-        card.location = (2.02 + 1.12 * (1 - enter) - 2.45 * leave, 0.07 - 0.5 * leave, 3.5 * leave)
+        close = (1 - enter) ** 2
+        card.location = (
+            2.02 - 0.75 * close - 2.45 * leave,
+            0.07 - 1.08 * close - 0.5 * leave,
+            8.65 * close + 3.5 * leave,
+        )
         card.rotation_euler = tuple(
             map(
                 radians,
                 (
-                    6 - 10 * turn,
-                    -46 * (1 - enter) + 9 - 15 * turn,
-                    -14 * (1 - enter) - 4 + 8 * turn - 4 * leave,
+                    6 - 10 * turn - 32 * close,
+                    -29 * (1 - enter) + 9 - 15 * turn,
+                    -11 * (1 - enter) - 4 + 8 * turn - 4 * leave,
                 ),
             )
         )
@@ -95,12 +101,12 @@ def build():
 
 
 def render(indices):
-    (ROOT / ".work/menu").mkdir(parents=True, exist_ok=True)
+    (ROOT / ".work/rosso-menu").mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(FILE))
     s = bpy.context.scene
     for t in indices:
         s.frame_set(t + 1)
-        s.render.filepath = str(ROOT / f".work/menu/{t}.png")
+        s.render.filepath = str(ROOT / f".work/rosso-menu/{t}.png")
         bpy.ops.render.render(write_still=True)
 
 
@@ -108,4 +114,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "build":
         build()
     elif sys.argv[1] == "render":
-        render([int(i) for i in sys.argv[2:]] or range(240, 300))
+        render([int(i) for i in sys.argv[2:]] or range(195, 300))

@@ -8,7 +8,7 @@ import skia as sk
 from art import linear, mipmap, shade
 from ink import WHITE, color, paint
 from interface import screen
-from motion import ease, frames, project
+from motion import ease, frames, lift, project
 
 
 @lru_cache(5)
@@ -22,7 +22,7 @@ def retina(ui, t):
 
 @lru_cache(6)
 def phone(t):
-    im = sk.Image.open(f".work/One-Menu/{t:04}.png")
+    im = sk.Image.open(f".work/Rosso/{t:04}.png")
     return im.makeRasterImage()
 
 
@@ -38,7 +38,7 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
     quad = project(t).tolist()
     m = transform([(0, 0), (384, 0), (384, 829), (0, 829)], quad)
     c.save()
-    c.translate(960 + dx, 540 + dy)
+    c.translate(960 + dx, 540 + dy + lift(t))
     c.rotate(tilt)
     c.scale(zoom, zoom)
     c.translate(-960, -540)
@@ -47,10 +47,10 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
         shape = sk.Path()
         shape.addRRect(mask)
         shape.transform(m)
-        shadow = paint("010508", 0.40)
-        shadow.setMaskFilter(sk.MaskFilter.MakeBlur(sk.BlurStyle.kNormal_BlurStyle, 41))
+        shadow = paint("4B0C08", 0.19)
+        shadow.setMaskFilter(sk.MaskFilter.MakeBlur(sk.BlurStyle.kNormal_BlurStyle, 61))
         c.save()
-        c.translate(11, 32)
+        c.translate(8, 38)
         c.drawPath(shape, shadow)
         c.restore()
     c.drawImage(phone(t), 0, 0, linear)
@@ -83,6 +83,15 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
         [color(WHITE, 0), color("B6E6FF", 0.07 + 0.18 * (abs(a) / 87) ** 2), color(WHITE, 0)],
         [0, 0.47, 1],
     )
+    # A warm overhead reflection catches the camera-side edge on turns.
+    glint = sk.GradientShader.MakeRadial(
+        (191 + 14 * a, -68 + frames[t][4] * 3),
+        243,
+        [color("FFF4DE", 0.49), color("FFB9A8", 0.18), color("FF8A63", 0)],
+        [0, 0.39, 1],
+    )
+    c.drawPaint(sk.Paint(Shader=glint, BlendMode=sk.BlendMode.kScreen))
+    c.drawRRect(mask, paint("FFF3DE", 0.21, 1.7))
     fade = min(0.94, abs(a / 88) ** 5)
     c.drawPaint(paint("071016", fade))
     c.restore()

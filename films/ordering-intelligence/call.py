@@ -4,9 +4,10 @@ from math import pi, sin
 
 from art import mark, shade
 from components import BG, CREAM, txt
-from graphics import light, words
+from graphics import words
 from ink import INK, LIME, WHITE, box, color, dot, line
 from motion import ease
+from studio import PAPER
 
 
 def wave(c, t, x, y, w, h, col, n=49):
@@ -50,20 +51,27 @@ def voice(c, t):
 def phone(c, t):
     from optics import handset
 
-    light(c, t, 0)
-    c.save()
-    c.translate(-1140 * ease(t, 216, 234) ** 2, 0)
-    words(c, t, 45, 119, 367, 87, "AI voice ordering", WHITE, "thin")
-    for start, end, a, b in [
-        (54, 107, "Jo calls", "Otto."),
-        (107, 181, "One Margherita", "Pickup."),
-        (181, 239, "Ready in", "12 min."),
-    ]:
-        if start <= t < end:
+    if t < 111:
+        c.save()
+        c.translate(-850 * ease(t, 88, 108) ** 2, 0)
+        words(c, t, 59, 116, 329, 141, "Jo calls", WHITE, "title", span=14)
+        c.restore()
+        c.save()
+        c.translate(900 * ease(t, 86, 103) ** 2, 0)
+        words(c, t, 70, 1796, 836, 203, "Otto.", WHITE, "title", 1, "rise", 11)
+        c.restore()
+    if t >= 102:
+        c.save()
+        c.translate(-1200 * ease(t, 198, 220) ** 2, 0)
+        words(c, t, 102, 130, 362, 88, "AI voice ordering", PAPER, "thin", span=9)
+        if t < 178:
             c.save()
-            c.translate(0, -135 * ease(t, end - 7, end))
-            words(c, t, start, 115, 547, 123 if start == 107 else 164, a, LIME, span=8)
-            words(c, t, start + 8, 111, 726, 172, b, INK, "title", 0, "roll", 10)
+            c.translate(0, -970 * ease(t, 162, 178) ** 2)
+            words(c, t, 107, 122, 529, 126, "One Margherita", WHITE)
+            words(c, t, 123, 119, 696, 179, "Pickup.", WHITE, "title", span=11)
             c.restore()
-    c.restore()
+        else:
+            words(c, t, 178, 123, 503, 139, "Ready in", WHITE, "thin", span=8)
+            words(c, t, 181, 112, 696, 237, "12 min.", WHITE, "title", span=9)
+        c.restore()
     handset(c, t)

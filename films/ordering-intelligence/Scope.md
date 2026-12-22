@@ -1,4 +1,4 @@
-# One Menu
+# Rosso
 
 Otto publishes one menu. Jo orders by phone, while Mia and Sam use a group chat. The kitchen sees both orders and keeps the extra basil on Sam’s pizza.
 

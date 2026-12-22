@@ -5,7 +5,7 @@ from functools import lru_cache
 import skia as sk
 
 W, H, FPS, END = 1920, 1080, 30, 1500
-INK, LIME, WHITE = "191815", "EEFF35", "FFFFFF"
+INK, LIME, WHITE = "191815", "FFE0AB", "FFFFFF"
 
 
 def color(hexcode, a=1):
@@ -45,8 +45,21 @@ def face(f):
         [
             var.Coordinate(int.from_bytes(name, "big"), value)
             for name, value in [
-                (b"wght", {"r": 400, "m": 510, "b": 680, "title": 490, "heavy": 710, "thin": 370}[f]),
-                (b"opsz", 40 if f in ("title", "heavy", "thin") else 12),
+                (
+                    b"wght",
+                    {
+                        "r": 400,
+                        "m": 510,
+                        "b": 680,
+                        "title": 490,
+                        "heavy": 710,
+                        "thin": 370,
+                        "display_thin": 397,
+                        "display_title": 530,
+                        "display_heavy": 640,
+                    }[f],
+                ),
+                (b"opsz", 40 if f.startswith("display_") or f in ("title", "heavy", "thin") else 12),
             ]
         ]
     )

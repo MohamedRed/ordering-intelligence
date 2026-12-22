@@ -13,12 +13,12 @@ import restaurant
 import scan
 from edit import EDIT, source_frame
 from ink import END, FPS, H, W, pixels
+from studio import stage
 from transitions import overlay
 
 SHOTS = {
     fn.__name__: fn
     for fn in [
-        scan.menu_title,
         scan.paper,
         scan.prices,
         call.phone,
@@ -39,6 +39,7 @@ SHOTS = {
 def draw(t):
     surface = sk.Surface(W, H)
     c = surface.getCanvas()
+    stage(c, t)
     name = EDIT[t].name
     source = source_frame(t)
     if name in SHOTS:
@@ -48,7 +49,7 @@ def draw(t):
 
 
 def encode():
-    movie = ".work/Picture-One-Menu.mp4"
+    movie = ".work/Picture-Rosso.mp4"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -65,7 +66,7 @@ def encode():
         "-i",
         "-",
         "-vf",
-        "scale=out_color_matrix=bt709,format=yuv420p",
+        "scale=out_color_matrix=bt709,format=yuv420p,noise=c0s=5:c0f=t+u",
         "-c:v",
         "libx264",
         "-crf",
@@ -81,8 +82,8 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=One-Menu • Ordering Intelligence | Liive Studio",
-        ".work/cut-One-Menu.mp4",
+        "title=Rosso • Ordering Intelligence | Liive Studio",
+        ".work/cut-Rosso.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(END):
@@ -95,7 +96,7 @@ def encode():
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-One-Menu.mp4").replace(movie)
+    Path(".work/cut-Rosso.mp4").replace(movie)
 
 
 if __name__ == "__main__":
