@@ -12,6 +12,7 @@ import opening
 import restaurant
 import scan
 from edit import EDIT, source_frame
+from environment import environment, finish
 from ink import END, FPS, H, W, pixels
 from studio import stage
 from transitions import overlay
@@ -40,16 +41,18 @@ def draw(t):
     surface = sk.Surface(W, H)
     c = surface.getCanvas()
     stage(c, t)
+    environment(c, t)
     name = EDIT[t].name
     source = source_frame(t)
     if name in SHOTS:
         SHOTS[name](c, t if source is None else source)
+    finish(c, t)
     overlay(c, t)
     return surface
 
 
 def encode():
-    movie = ".work/Picture-Rosso.mp4"
+    movie = ".work/Picture-Riviera.mp4"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -66,13 +69,13 @@ def encode():
         "-i",
         "-",
         "-vf",
-        "scale=out_color_matrix=bt709,format=yuv420p,noise=c0s=5:c0f=t+u",
+        "scale=out_color_matrix=bt709,format=yuv420p,noise=c0s=2:c0f=u",
         "-c:v",
         "libx264",
         "-crf",
-        "14",
+        "16",
         "-preset",
-        "fast",
+        "veryfast",
         "-colorspace",
         "bt709",
         "-color_primaries",
@@ -82,8 +85,8 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Rosso • Ordering Intelligence | Liive Studio",
-        ".work/cut-Rosso.mp4",
+        "title=Riviera • Ordering Intelligence | Liive Studio",
+        ".work/cut-Riviera.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(END):
@@ -96,7 +99,7 @@ def encode():
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Rosso.mp4").replace(movie)
+    Path(".work/cut-Riviera.mp4").replace(movie)
 
 
 if __name__ == "__main__":

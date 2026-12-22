@@ -8,7 +8,7 @@ from ink import label
 from motion import ease
 from optics import handset
 from people import pair
-from studio import CHERRY, OXIDE
+from studio import CHERRY, OXIDE, PAPER
 from type_motion import length
 
 
@@ -32,13 +32,13 @@ def dispatch(c, t):
 def tracking(c, t):
     c.save()
     c.translate(-1200 * ease(t, 1235, 1258) ** 2, 0)
-    words(c, t, 1200, 149, 475, 145, "Track it", OXIDE, "thin")
-    words(c, t, 1207, 139, 696, 266, "live.", CHERRY)
+    words(c, t, 1200, 149, 475, 145, "Track it", PAPER, "thin")
+    words(c, t, 1207, 139, 696, 266, "live.", "FFAC79")
     c.restore()
     if t > 1258:
         pair(c, 197, 289, 62 * out(t, 1258, 13))
-        words(c, t, 1258, 130, 504, 127, "19:42", OXIDE, "thin")
-        words(c, t, 1270, 124, 685, 179, "Delivered.", CHERRY)
+        words(c, t, 1258, 130, 504, 127, "19:42", PAPER, "thin")
+        words(c, t, 1270, 124, 685, 179, "Delivered.", "FFAC79")
     handset(c, t)
 
 

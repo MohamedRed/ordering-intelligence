@@ -16,8 +16,7 @@ class Clip:
 CUTS = (
     Clip(0, "paper", 195),
     Clip(105, "prices", 300, "menu"),
-    Clip(180, "phone_title"),
-    Clip(210, "phone", 45, "voice"),
+    Clip(180, "phone", 15, "voice"),
     Clip(390, "chat_title"),
     Clip(420, "channels", 390, "channel"),
     Clip(510, "group_title"),

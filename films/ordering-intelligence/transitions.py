@@ -9,14 +9,27 @@ from studio import CHERRY, OXIDE, PAPER
 
 def phone(c, t):
     # The phrase folds into two baselines around the incoming phone.
-    a = ease(t, 197, 211)
+    a = ease(t, 193, 207)
     c.save()
     c.translate(0, -620 * ease(t, 214, 227) ** 2)
-    words(c, t, 173, 960 - 475 * a, 462 - 92 * a, 145 - 38 * a, "Order by", OXIDE, "thin", 0.5, "spread", 12)
+    words(c, t, 173, 960 - 578 * a, 354 - 70 * a, 145 - 38 * a, "Order by", OXIDE, "thin", 0.5, "spread", 12)
     c.restore()
     c.save()
     c.translate(0, 675 * ease(t, 211, 224) ** 2)
-    words(c, t, 179, 960 + 623 * a, 713 + 56 * a, 327 - 190 * a, "phone.", CHERRY, "title", 0.5, "rise", 10)
+    words(
+        c,
+        t,
+        179,
+        960 + 663 * a,
+        578 + 82 * a - 64 * (4 * a * (1 - a)),
+        294 - 162 * a,
+        "phone.",
+        CHERRY,
+        "title",
+        0.5,
+        "rise",
+        10,
+    )
     c.restore()
 
 

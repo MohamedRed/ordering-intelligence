@@ -27,6 +27,9 @@ def headline(c, t):
 
 
 def paper(c, t):
+    if t < 240:
+        headline(c, t)
+        return
     card = sk.Image.open(f".work/rosso-menu/{t}.png")
     shadow = sk.ImageFilters.DropShadowOnly(10, 24, 48, 48, color("400501", 0.27))
     c.drawImage(card, 0, 0, sk.SamplingOptions(), sk.Paint(ImageFilter=shadow))

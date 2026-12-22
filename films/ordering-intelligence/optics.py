@@ -22,7 +22,7 @@ def retina(ui, t):
 
 @lru_cache(6)
 def phone(t):
-    im = sk.Image.open(f".work/Rosso/{t:04}.png")
+    im = sk.Image.open(f".work/Riviera/{t:04}.png")
     return im.makeRasterImage()
 
 
