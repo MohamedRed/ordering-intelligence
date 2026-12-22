@@ -1,0 +1,7 @@
+# Blender's Python module requires Python 3.11 on this platform.
+bpy==5.0.1
+numpy==1.26.4
+opencv-python-headless==4.11.0.86
+pybind11==3.1.0
+scipy==1.15.3
+skia-python==144.0.post2
