@@ -11,7 +11,7 @@ from motion import ease
 from trattoria import stock
 
 ROOT = Path.cwd()
-FILE = ROOT / "Rosso-Menu.blend"
+FILE = ROOT / "Duet-Menu.blend"
 
 
 def paper():
@@ -73,24 +73,24 @@ def build():
     bpy.ops.object.camera_add(location=(0, 0, 13))
     s.camera = bpy.context.object
     s.camera.data.lens = 53
-    # Start inches above the ink, then pull back to the scan distance.
+    # A tilted menu enters from the near right, easing into the scan position.
     for t in range(195, 300):
-        enter = ease(t, 195, 256)
+        enter = ease(t, 229, 253)
         turn = ease(t, 246, 293)
         leave = ease(t, 288, 300)
-        close = (1 - enter) ** 2
+        close = 1 - enter
         card.location = (
-            2.02 - 0.75 * close - 2.45 * leave,
-            0.07 - 1.08 * close - 0.5 * leave,
-            8.65 * close + 3.5 * leave,
+            2.02 + 4.08 * close**1.6 - 2.45 * leave,
+            0.07 - 1.45 * close - 0.5 * leave,
+            3.95 * close + 3.5 * leave,
         )
         card.rotation_euler = tuple(
             map(
                 radians,
                 (
-                    6 - 10 * turn - 32 * close,
-                    -29 * (1 - enter) + 9 - 15 * turn,
-                    -11 * (1 - enter) - 4 + 8 * turn - 4 * leave,
+                    6 - 10 * turn - 27 * close,
+                    -54 * close + 9 - 15 * turn,
+                    -17 * close - 4 + 8 * turn - 4 * leave,
                 ),
             )
         )
@@ -101,12 +101,12 @@ def build():
 
 
 def render(indices):
-    (ROOT / ".work/rosso-menu").mkdir(parents=True, exist_ok=True)
+    (ROOT / ".work/duet-menu").mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(FILE))
     s = bpy.context.scene
     for t in indices:
         s.frame_set(t + 1)
-        s.render.filepath = str(ROOT / f".work/rosso-menu/{t}.png")
+        s.render.filepath = str(ROOT / f".work/duet-menu/{t}.png")
         bpy.ops.render.render(write_still=True)
 
 
@@ -114,4 +114,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "build":
         build()
     elif sys.argv[1] == "render":
-        render([int(i) for i in sys.argv[2:]] or range(195, 300))
+        render([int(i) for i in sys.argv[2:]] or range(229, 300))

@@ -158,7 +158,7 @@ def arrange():
     print("Premaster peak", np.max(abs(track)))
     if np.max(abs(track)) > 0.89:
         raise ValueError("Insufficient headroom")
-    wavfile.write(".work/Ensemble.wav", SR, track.astype(np.float32))
+    wavfile.write(".work/Duet.wav", SR, track.astype(np.float32))
 
 
 if __name__ == "__main__":

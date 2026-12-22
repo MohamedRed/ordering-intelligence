@@ -12,7 +12,7 @@ GRADE = "eq=contrast=1.18:saturation=1.27,colorbalance=rs=.035:bs=-.015:rh=.05:b
 SHOTS = [
     (1669, 1.75, 0, 15, 1920, GRADE),
     (42469, 2.2, 15, 15, 1920, GRADE),
-    (42473, 1.52, 30, 15, 1920, "crop=1536:864:0:90," + GRADE),
+    (42473, 1.52, 30, 32, 1920, "crop=1536:864:0:90," + GRADE),
     (42481, 1.72, 948, 117, 1920, GRADE),
     (11, 1, 1230, 120, 1600, "eq=saturation=1.48:gamma=1.15"),
     (30, 3, 1230, 120, 480, "gblur=sigma=10,eq=saturation=.44"),

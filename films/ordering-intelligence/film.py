@@ -56,7 +56,7 @@ def draw(t):
     return surface
 
 
-def encode(start=0, stop=END, movie=".work/Picture-Ensemble.mp4"):
+def encode(start=0, stop=END, movie=".work/Picture-Duet.mp4"):
     args = [
         "ffmpeg",
         "-loglevel",
@@ -89,8 +89,8 @@ def encode(start=0, stop=END, movie=".work/Picture-Ensemble.mp4"):
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Ensemble • Ordering Intelligence | Liive Studio",
-        ".work/cut-Ensemble.mp4",
+        "title=Duet • Ordering Intelligence | Liive Studio",
+        ".work/cut-Duet.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(start, stop):
@@ -103,7 +103,7 @@ def encode(start=0, stop=END, movie=".work/Picture-Ensemble.mp4"):
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Ensemble.mp4").replace(movie)
+    Path(".work/cut-Duet.mp4").replace(movie)
 
 
 if __name__ == "__main__":

@@ -68,14 +68,16 @@ def rig():
             (660, level * 0.74),
             (735, level * 0.76),
             (839, level),
-            (840, 0),
-            (922, 0),
+            (873, level * 0.78),
+            (922, level),
             (930, level),
             (1034, level),
             (1049, 0),
             (1167, 0),
             (1190, level),
             (1319, level),
+            (1360, level * 0.8),
+            (1403, level),
         ):
             add.inputs[0].default_value = val * (0.33 if t <= 84 else 1)
             add.inputs[0].keyframe_insert("default_value", frame=t + 1)
@@ -97,11 +99,16 @@ def rig():
             (680, -0.26),
             (763, 2.26),
             (839, -1.7),
+            (869, 1.73),
+            (907, -1),
             (930, -2.4),
             (974, 0.48),
             (1049, 2.08),
             (1167, -0.2),
             (1319, 3.15),
+            (1354, 0.4),
+            (1381, 2.05),
+            (1403, -1.6),
         ):
             rot.inputs["Angle"].default_value = angle
             rot.inputs["Angle"].keyframe_insert("default_value", frame=t + 1)

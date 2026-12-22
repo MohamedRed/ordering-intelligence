@@ -12,7 +12,7 @@ from softbox import rig as light_rig
 
 root = Path.cwd()
 base = root / "assets/Handset.blend"
-out = root / "Ensemble.blend"
+out = root / "Duet.blend"
 
 
 def interface(pack):
@@ -51,7 +51,7 @@ def interface(pack):
 def build(pack=True):
     bpy.ops.wm.open_mainfile(filepath=str(base))
     scene = bpy.context.scene
-    scene.name = "Ensemble • devices"
+    scene.name = "Duet • devices"
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 4
     scene.cycles.max_bounces = 0
@@ -116,7 +116,7 @@ def load_saved():
 def render_frames(indices):
     scene = bpy.context.scene
     for t in indices:
-        dest = root / f".work/Ensemble/{t:04}.png"
+        dest = root / f".work/Duet/{t:04}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         scene.frame_set(t + 1)
         # The glass outline excludes the underside, speakers and charging port.

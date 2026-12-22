@@ -3,6 +3,7 @@
 import skia as sk
 
 from call import voice
+from checkout import mia, sam
 from components import BG, txt
 from guest import cart, channel, host, snap, telegram
 from ink import WHITE, box, color, dot, paint
@@ -10,7 +11,8 @@ from operations import dispatch, queue, tracking
 from scan import menu
 
 VIEWS = {
-    fn.__name__: fn for fn in [voice, menu, host, channel, cart, snap, telegram, queue, dispatch, tracking]
+    fn.__name__: fn
+    for fn in [voice, menu, host, channel, cart, mia, sam, snap, telegram, queue, dispatch, tracking]
 }
 STILLS = {
     "voice": 216,
@@ -20,6 +22,8 @@ STILLS = {
     "telegram": 402,
     "snap": 402,
     "cart": 646,
+    "mia": 872,
+    "sam": 872,
     "queue": 806,
     "dispatch": 1124,
     "tracking": 1338,

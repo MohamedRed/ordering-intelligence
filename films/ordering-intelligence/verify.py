@@ -9,9 +9,9 @@ import numpy as np
 
 from edit import EDIT, source_frame
 from ink import END, FPS, H, W
-from motion import frames, screen_corners
+from motion import SECOND, frames, screen_corners
 
-movie = sys.argv[1] if len(sys.argv) > 1 else "Ensemble.mp4"
+movie = sys.argv[1] if len(sys.argv) > 1 else "Duet.mp4"
 
 
 def streams():
@@ -38,6 +38,8 @@ HOLDS = {
     "host": (610, 641, 64, 773),
     "channel": (416, 465, 60, 730),
     "cart": (754, 825, 65, 670),
+    "mia": (862, 906, 65, 459),
+    "sam": (862 + SECOND, 906 + SECOND, 65, 459),
     "queue": (965, 996, 62, 694),
     "dispatch": (1160, 1192, 65, 688),
     "tracking": (1269, 1314, 80, 779),
@@ -47,6 +49,15 @@ HOLDS = {
 def detail(im, top, bottom):
     patch = im[top:bottom, 26:358].astype("float32")
     return patch - cv.GaussianBlur(patch, (0, 0), 2.2)
+
+
+def subjects(t):
+    source = source_frame(t)
+    if EDIT[t].name == "split" and source <= 923:
+        return (("mia", source), ("sam", source + SECOND))
+    if EDIT[t].screen is None:
+        return ()
+    return ((EDIT[t].screen, source),)
 
 
 def check():
@@ -60,26 +71,23 @@ def check():
     for t in range(END):
         ok, bgr = cap.read()
         assert ok, t
-        key = EDIT[t].screen
-        if key is None:
-            continue
-        t = source_frame(t)
-        assert frames[t][0] == key, (t, key)
-        first, last, top, bottom = HOLDS[key]
-        if first <= t < last:
-            mat = cv.getPerspectiveTransform(screen_corners(t), dst)
-            actual = cv.warpPerspective(cv.cvtColor(bgr, cv.COLOR_BGR2GRAY), mat, (384, 829))
-            a, b = detail(refs[key], top, bottom), detail(actual, top, bottom)
-            # Estimate subpixel translation in the rectified UI plane.
-            corr, shift = cv.findTransformECC(
-                a,
-                b,
-                np.eye(2, 3, dtype=np.float32),
-                cv.MOTION_TRANSLATION,
-                (cv.TERM_CRITERIA_EPS | cv.TERM_CRITERIA_COUNT, 30, 0.00001),
-            )
-            assert corr > 0.86, (key, t, corr)
-            residuals.append(shift[:, 2])
+        for key, src in subjects(t):
+            assert frames[src][0] == key, (t, key)
+            first, last, top, bottom = HOLDS[key]
+            if first <= src < last:
+                mat = cv.getPerspectiveTransform(screen_corners(src), dst)
+                actual = cv.warpPerspective(cv.cvtColor(bgr, cv.COLOR_BGR2GRAY), mat, (384, 829))
+                a, b = detail(refs[key], top, bottom), detail(actual, top, bottom)
+                # Estimate subpixel translation in the rectified UI plane.
+                corr, shift = cv.findTransformECC(
+                    a,
+                    b,
+                    np.eye(2, 3, dtype=np.float32),
+                    cv.MOTION_TRANSLATION,
+                    (cv.TERM_CRITERIA_EPS | cv.TERM_CRITERIA_COUNT, 30, 0.00001),
+                )
+                assert corr > 0.86, (key, t, corr)
+                residuals.append(shift[:, 2])
     assert not cap.read()[0]
     cap.release()
     residuals = np.asarray(residuals)

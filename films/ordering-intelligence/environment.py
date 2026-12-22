@@ -43,12 +43,22 @@ def after_dark(c, t):
 
 
 def environment(c, t):
-    if t < 45:
-        plate(c, (1669, 42469, 42473)[t // 15], t)
+    if t < 62:
+        focus = ease(t, 37, 57)
+        mix = ease(t, 39, 62)
+        if mix:
+            sunlight(c, t, 1)
+            shade(
+                c,
+                [(60, 50), (1830, 790)],
+                [color("14040B", 0.53), color("55030A", 0.23), color("FF4711", 0.08)],
+                [0, 0.55, 1],
+            )
+        plate(c, (1669, 42469, 42473)[min(t // 15, 2)], t, 1 - mix, focus * 23)
         shade(
             c,
             [(0, 220), (1610, 650)],
-            [color("1A0703", 0.92), color("370D02", 0.59), color("471205", 0)],
+            [color("1A0703", 0.92 * (1 - mix)), color("370D02", 0.59 * (1 - mix)), color("471205", 0)],
             [0, 0.38, 1],
         )
     elif 948 <= t < 1065:

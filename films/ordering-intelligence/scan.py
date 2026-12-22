@@ -13,11 +13,11 @@ from trattoria import DISHES
 
 def headline(c, t):
     # The first word turns over while “menu.” travels into the scan shot.
-    move = ease(t, 224, 247)
+    move = ease(t, 222, 245)
     c.save()
     c.translate(117 - 1040 * ease(t, 284, 300) ** 2, 532)
     c.save()
-    c.clipRect(sk.Rect.MakeXYWH(-40, -264, 910, 236))
+    c.clipRect(sk.Rect.MakeXYWH(-40, -264, 910, 198))
     if t < 239:
         words(c, t, 193, 8, -93 - 194 * ease(t, 224, 239), 143, "One", PAPER, "thin", span=12)
     words(c, t, 225, 8, -93 + 194 * (1 - move), 129, "Scan the", PAPER, "thin", span=11)
@@ -27,10 +27,10 @@ def headline(c, t):
 
 
 def paper(c, t):
-    if t < 240:
+    if t < 229:
         headline(c, t)
         return
-    card = sk.Image.open(f".work/rosso-menu/{t}.png")
+    card = sk.Image.open(f".work/duet-menu/{t}.png")
     shadow = sk.ImageFilters.DropShadowOnly(10, 24, 48, 48, color("400501", 0.27))
     c.drawImage(card, 0, 0, sk.SamplingOptions(), sk.Paint(ImageFilter=shadow))
     c.drawImage(card, 0, 0)

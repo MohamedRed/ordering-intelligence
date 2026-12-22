@@ -8,7 +8,7 @@ import skia as sk
 from art import linear, mipmap, shade
 from ink import WHITE, color, paint
 from interface import screen
-from motion import ease, frames, lift, project
+from motion import SECOND, ease, frames, lift, project
 
 
 @lru_cache(5)
@@ -22,7 +22,7 @@ def retina(ui, t):
 
 @lru_cache(6)
 def phone(t):
-    im = sk.Image.open(f".work/Ensemble/{t:04}.png")
+    im = sk.Image.open(f".work/Duet/{t:04}.png")
     return im.makeRasterImage()
 
 
@@ -62,10 +62,18 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
         key = 402
     if ui == "queue" and key < 854:
         key = 806
+    if ui == "sam":
+        key -= SECOND
     if ui == "cart":
         key = 646
     target = sk.Rect.MakeWH(384, 829)
-    if 725 < t < 742:
+    if ui == "mia" and t < 854:
+        c.drawImageRect(retina("cart", 646), target, mipmap)
+        c.save()
+        c.translate(0, 829 * (1 - ease(t, 840, 854)))
+        c.drawImageRect(retina(ui, key), target, mipmap)
+        c.restore()
+    elif 725 < t < 742:
         # Keep the status bar and restaurant lockup fixed during navigation.
         stride = 384 * ease(t, 725, 742)
         c.drawImageRect(retina("host", 259), target, mipmap)

@@ -1,4 +1,4 @@
-# Ensemble
+# Duet
 
 A 50-second Ordering Intelligence concept film by Liive Studio. Otto scans a printed menu and publishes it. Customers see two ways to order from that same menu. Jo phones in a pickup order. Mia starts a shared cart on Discord, and Sam joins through a WhatsApp link. Their platform marks stay with their portraits, the kitchen ticket and the two delivery labels. Two orders meet in the same kitchen, one for pickup and one for delivery.
 
@@ -8,22 +8,22 @@ Otto, its menu, the screens, the map, the customers and the transactions are ill
 
 ## Design
 
-The opening cuts on three beats from flour to hands to sauce. A printed menu comes into focus on the fourth beat. The phone rises from a low angle, rotating past the speaker grille to reveal the waveform. Soft light on the metal changes with the angle of the glass. Slow window and olive branch shadows cross the walls and the final packaging. A kitchen insert introduces the ticket. As dispatch changes to tracking, the camera pushes into the route and the traffic behind it drifts out of focus.
+The opening cuts on three beats from flour to hands to sauce. The printed menu sweeps onto the live shot as the kitchen recedes out of focus. The camera settles on the paper before the scan. The phone rises from a low angle, rotating past the speaker grille to reveal the waveform. Soft light on the metal changes with the angle of the glass. Slow window and olive branch shadows cross the walls and the final packaging. A kitchen insert introduces the ticket. As dispatch changes to tracking, the camera pushes into the route and the traffic behind it drifts out of focus.
 
-The middle section moves from three storefronts into a low, side-on view of the phone beneath the group-order question. The handset turns upright between two blocks of type. The camera follows the invitation, pulls focus to the chat and moves into the shared cart. Two guests receive separate halves of the frame as they pay.
+The middle section moves from three storefronts into a low, side-on view of the phone beneath the group-order question. The handset turns upright between two blocks of type. The camera follows the invitation, pulls focus to the chat and moves into the shared cart. The cart moves to the centre and separates into two phones. Each displays a guest, pizza, share of delivery and total. The two confirmation notes trigger separate green check marks.
 
-The delivery uses Riviera’s original AAC stream. The live footage is illustrative. The night aerial does not identify the merchant’s location.
+The delivery uses Ensemble’s original AAC stream. The live footage is illustrative. The night aerial does not identify the merchant’s location.
 
 The comparison reel is a separate private review file. Its reference material is excluded from the film, editable sources and repository.
 
 ## Editing
 
-The local archive contains three editable Blender scenes. `Ensemble.blend` holds the handset, camera, lighting and eight packed screen previews. `Rosso-Menu.blend` holds the curved menu mesh and its packed print texture. `Origins-Packages.blend` holds the animated cartons with packed label textures. The Blender files retain the source shot timings, with gaps between shots. Python assembles the film in its new order. To find an output frame in Blender, use the value of `edit.source_frame(t)` plus one. The first 45 output frames use live footage with the original lettering clock. The standalone animated titles are drawn directly in Python.
+The local archive contains three editable Blender scenes. `Duet.blend` holds the handset, camera, lighting and ten packed screen previews. `Duet-Menu.blend` holds the curved menu mesh and its packed print texture. `Origins-Packages.blend` holds the animated cartons with packed label textures. The Blender files retain the source shot timings, with gaps between shots. Python assembles the film in its new order. To find an output frame in Blender, use the value of `edit.source_frame(t)` plus one. The first 62 output frames use live footage. The menu enters over the final portion of that shot. The checkout uses two passes in the same Blender scene. Output frames 870–953 correspond to Blender frames 841–924 for Mia and 1321–1404 for Sam. The standalone animated titles are drawn directly in Python.
 
 - `edit.py` defines the shot order. Each clip specifies its first output frame and, for footage, the first source frame to play. `output_frame` places source letter sounds back on the finished timeline.
 - `softbox.py` builds the packed light map for the handset materials. `environment.py` composites live action and pulls focus. `daylight.py` projects the moving shadows.
 - `footage.py` prepares the live plates from the six sources in `footage.json`. It plays each 24 fps source frame once on the 30 fps timeline.
-- `horizon.py` controls the travelling light, contact shadows and invitation focus. `payment.py` draws the split payment sequence.
+- `horizon.py` controls the travelling light, contact shadows and invitation focus. `payment.py` stages the two phones, and `checkout.py` draws the moving controls, amounts and payment receipts on their screens.
 - `studio.py` interpolates the lighting across shot boundaries. `type_motion.py` uses HarfBuzz to position the display type before animating the letters individually.
 - `transitions.py` overlaps the shots with animated typography. The opening word change lives in `scan.py` so the same word stays on screen during the camera move.
 - `film.py` assembles the layers and rejects uncovered pixels. `call.py`, `scan.py`, `opening.py`, `restaurant.py` and `delivery.py` draw the sequences.
@@ -55,11 +55,11 @@ python soundtrack.py
 python verify.py
 ```
 
-After rendering the geometry, use `python film.py 24 76 195 310 405 466 530 731 839 979 1097 1230 1415 1480` to inspect individual frames. For a new mix use `python soundtrack.py Ensemble.mp4` and verify the result. The picture-only export is `.work/Picture-Ensemble.mp4`.
+After rendering the geometry, use `python film.py 24 76 195 310 405 466 530 731 839 979 1097 1230 1415 1480` to inspect individual frames. For a new mix use `python soundtrack.py Duet.mp4` and verify the result. The picture-only export is `.work/Picture-Duet.mp4`.
 
 ## Matching the previous cut
 
-For the exact delivery, place the previous 50-second `Riviera.mp4` in this folder. With geometry rendered, run `python conform.py` then `python verify.py`. The edit replaces output frames 383 through 953 between two keyframes. It copies the opening and ending picture streams and the entire AAC track. Before writing `Ensemble.mp4`, the script compares all 929 surrounding decoded frames and checks the audio payload against Riviera. The source archive includes the earlier film for that step. The full build above also works independently and encodes a new picture and mix.
+For the exact delivery, place the previous 50-second `Ensemble.mp4` in this folder. With geometry rendered, run `python conform.py` then `python verify.py`. The edit replaces frames 0–104 and 760–953 at existing keyframes. It copies the remaining video and the entire AAC track. Before writing `Duet.mp4`, the script compares all 1,201 surrounding decoded frames and checks the audio payload against Ensemble. The source archive includes the earlier film for that step. The full build above also works independently and encodes a new picture and mix.
 
 ## Credits and source assets
 
