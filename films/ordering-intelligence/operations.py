@@ -93,7 +93,7 @@ def tracking(c, t):
     guide = sk.Path()
     guide.addPoly(pts, False)
     m = sk.PathMeasure(guide, False)
-    z = ease(t, 1202, 1316)
+    z = ease(t, 1202, 1265)
     c.drawPath(guide, paint(WHITE, 0.53, 5))
     drawn = sk.Path()
     m.getSegment(0, m.getLength() * z, drawn, True)

@@ -2,13 +2,19 @@
 
 import skia as sk
 
+from call import voice
 from components import BG, txt
 from guest import cart, channel, host, snap, telegram
 from ink import WHITE, box, color, dot, paint
 from operations import dispatch, queue, tracking
+from scan import menu
 
-VIEWS = {fn.__name__: fn for fn in [host, channel, cart, snap, telegram, queue, dispatch, tracking]}
+VIEWS = {
+    fn.__name__: fn for fn in [voice, menu, host, channel, cart, snap, telegram, queue, dispatch, tracking]
+}
 STILLS = {
+    "voice": 216,
+    "menu": 374,
     "host": 239,
     "channel": 402,
     "telegram": 402,
@@ -26,8 +32,8 @@ def screen(c, name, t):
     dark = WHITE
     stamp = (
         "19:42"
-        if name == "tracking" and t >= 1316
-        else {"dispatch": "19:30", "tracking": "19:38"}.get(name, "19:18")
+        if name == "tracking" and t >= 1265
+        else {"voice": "19:18", "dispatch": "19:30", "tracking": "19:38"}.get(name, "19:18")
     )
     txt(c, stamp, 38, 34, 14, dark, "b")
     box(c, 139, 12, 106, 31, 16, "050505")

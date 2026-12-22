@@ -1,17 +1,21 @@
-# Together
+# Service
 
-A group chat becomes one kitchen ticket. Mia and Sam order the same pizza, but only Sam wants extra basil. They can pay individually while the restaurant receives the order once.
+The opening call and the group delivery meet at the same restaurant. The shared order keeps one small detail intact from checkout to the box. Sam gets extra basil.
 
-## What the film shows
+## The 50-second edit
 
 | Time | Story |
 | --- | --- |
-| 0–4 s | Mia asks about pizza. Two Margheritas appear. |
-| 4–12 s | Mia finds Otto on Discord using `/liive Otto`, starts a split-payment group and shares a join link via WhatsApp. Sam joins. |
-| 12–16 s | A three-phone montage shows Snapchat, Discord and Telegram as different ways into ordering. It does not depict the same message being broadcast between them. |
-| 16–23 s | The cart keeps the classic and extra-basil orders attached to Mia and Sam. |
-| 23–30 s | Two €12 pizzas and a €3 delivery fee, €13.50 each. Both payments contribute to ticket #042. The extra basil stays on Sam’s line. |
-| 30–50 s | The cook adds the garnish. Another customer collects #043, while the courier takes #042 to its shared destination. |
+| 0–8 s | A synthetic conversation turns a Margherita request into pickup ticket #043. |
+| 8–13 s | A cutaway shows how Otto builds the menu. A scan picks up three dishes and their prices. The restaurant reviews the menu and publishes it. |
+| 13–17 s | Three separate storefronts appear on Snapchat, Discord and Telegram. |
+| 17–24.5 s | Mia starts a group order in Discord. She shares a WhatsApp invite with Sam, who joins her cart. |
+| 24.5–31 s | Two €12 pizzas and €3 for delivery. Each guest pays €13.50. |
+| 31–35 s | The kitchen sees the group ticket #042, the phone pickup #043 and an app ticket #044 in one queue. |
+| 35–44 s | Staff prepare #043 for collection and assign a courier to #042. The map updates until delivery at 19:42. |
+| 44–50 s | Separate cartons identify Mia and Sam on the same order. The product and studio names close the film. |
+
+The voice ordering flow follows `docs/ai-ordering-platform-spec.md`. The printed menu sequence condenses the extraction and review steps in `docs/menu-ingestion-ocr.md`. The film makes no processing time or recognition accuracy claim. Location-specific price setup from the first edit is omitted to leave time for the split checkout.
 
 ## Channels and evidence
 
@@ -33,5 +37,3 @@ The mobile share sheet also has SMS, system sharing and conditional Messenger su
 The shared UI offers one payer or split payment in `apps/shared/consumer_ui/lib/mini_app/widgets/group_order_panel_create.dart`. Group creation, invite acceptance, items, locking and checkout are handled in the channel gateway and order service. See `backend/services/payments-service/src/handlers/checkout_helpers.ts` for payer selection.
 
 The example uses identical pizza prices, a free modifier, no tip and a single address. Allocating the delivery fee in proportion to item subtotal gives €1.50 per person here. Different baskets can produce different shares.
-
-The companion film Extra Basil covers voice ordering, paper menu capture and location-specific prices. Together uses those seconds for the social invitation and group checkout. The broader project also covers operational tooling, staff intervention, driver dispatch and customer notifications.

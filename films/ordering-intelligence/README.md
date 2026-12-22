@@ -1,27 +1,24 @@
-# Together
+# Service
 
-A 50-second Ordering Intelligence concept film by Liive Studio. The picture runs at 1920 × 1080, 30 fps. The stereo mix uses 48 kHz audio. A beat lands every 15 frames.
+A 50-second Ordering Intelligence concept film by Liive Studio. The cut combines the voice and menu sequences from Extra Basil with the group checkout story from Together. Two orders meet in the same kitchen, one for pickup and one for delivery.
 
-## The story
+The 1920 × 1080 master runs at 30 fps with a 48 kHz stereo mix. Each beat spans 15 frames. The call waveform follows the two speakers. The scan, transcripts, letter animation and route are drawn per frame. The handset and two printed cartons are Blender geometry. Photography is confined to thumbnails, product cards and avatars.
 
-Mia starts a group order on Discord and shares an invitation through WhatsApp. Sam joins her cart. Both choose a €12 Margherita from Otto Nice. Sam asks for extra basil. With the €3 delivery fee each pays €13.50 and the kitchen receives one €27 ticket, #042. The AI call for counter pickup is a separate ticket, #043. The app order is #044.
+Otto, its menu, the screens, the map, the customers and the transactions are illustrative. Both voices are synthetic. No account, live call, charge or dispatch was used. The [scope notes](Scope.md) explain the product design and the limits of each channel.
 
-Otto, the social interfaces, prices, map, orders, payment confirmations, timings and delivery are illustrative. The 12 minutes on the scooter shot reflect a fictional trip from 19:30 to 19:42. No social account was accessed and no transaction was made. The earlier Extra Basil edit explores voice capture, menu scanning and local pricing.
+## Editing
 
-See [the scope notes](Scope.md) for the product decisions and [the art prompts](Photos.md) for the generated stills. The illustrated guest portraits come from the studio’s generated sports film assets. The handset model and the drawing, projection and verification utilities were adapted from the studio's prior film work.
+The local archive contains two editable Blender scenes. `Service.blend` holds the handset, camera, lighting and eight packed screen previews. `Packages.blend` holds the animated cartons with packed label textures. The phone scene intentionally has gaps where the final film cuts away. Python assembles the complete film. Python frames start at 0 and Blender frames at 1.
 
-## Edit the film
+- `film.py` defines the shot order. `call.py`, `scan.py`, `opening.py`, `restaurant.py` and `delivery.py` draw the sequences.
+- `motion.py` defines the camera path shared by Blender and the screen projection. Change handset motion here and rebuild the device scene to keep the glass and interface aligned.
+- `interface.py`, `guest.py` and `operations.py` compose the screens. `optics.py` projects them at 4× working resolution. The social montage uses three instances of the same animated housing with separate interfaces.
+- `cartons.py` builds the printed packaging. `parcels.py` stages and renders it.
+- `graphics.py` supplies letter timings shared with `score.py`. `soundtrack.py` verifies that mixing preserves the picture packets and timestamps. `verify.py` decodes the film, checks both streams and measures registration in the phone shots.
 
-The supplied archive includes `Together.blend` for Blender 5.0. It contains an animated 3D handset, camera, lighting and six packed screen previews. Its transparent gaps are intentional. The complete edit is assembled in Python. Frames in Python start at 0, Blender at 1.
+## Rebuild
 
-- `motion.py` controls the camera and handset. `product.py` builds the editable Blender scene and renders the housing. Change the camera in the motion source so the screen projection stays aligned.
-- `guest.py`, `operations.py` and `interface.py` render the guest, staff and delivery views at 4× resolution. `optics.py` maps them onto the glass and adds reflections.
-- `film.py` holds the cut list. `opening.py`, `restaurant.py` and `delivery.py` draw each sequence. `graphics.py` supplies the per-letter cues shared with `score.py`.
-- `soundtrack.py` adds the mix and checks compressed frame hashes and timestamps. `verify.py` checks duration, audio, frame count and screen registration against projected device corners.
-
-## Build
-
-Run in this folder with Python 3.11, curl, FFmpeg and ffprobe. The first build needs a network connection for dependencies and Mixkit audio. The build command replaces the Blender scene. Save manual edits separately first. When working from an edited scene in the archive, skip the build step to retain the edits.
+Run in this folder with Python 3.11, curl, FFmpeg and ffprobe. Dependencies and the original Mixkit recordings require a network connection. Both build commands replace their respective Blender files. Save manual changes separately or omit those commands to render from existing scenes.
 
 ```sh
 python3.11 -m venv .work/env
@@ -30,13 +27,19 @@ python -m pip install -r requirements.txt
 python interface.py
 python product.py build
 python product.py render
+python parcels.py build
+python parcels.py render
 python film.py
 python soundtrack.py
 python verify.py
 ```
 
-For an audio-only edit use `python soundtrack.py Together.mp4` and then verify again. The picture-only render is `.work/Picture-Basil.mp4`. After the 3D pass, preview individual frames with `python film.py 215 402 665 738 857 973 1130 1356 1415 1480`.
+After rendering the geometry, use `python film.py 89 273 443 617 714 906 1002 1297 1415 1480` to inspect individual frames. For a new mix use `python soundtrack.py Service.mp4` and verify the result. The picture-only export is `.work/Picture-Service.mp4`.
 
-## Credits
+## Credits and source assets
 
-Music is [Deep Urban by Eugenio Mininni](https://mixkit.co/free-stock-music/bass/), edited from 124 to 120 BPM. The [sound effects](https://mixkit.co/free-sound-effects/) include kitchen ambience, message alerts, dish, shutter, typing, paper, service bell and motorbike recordings. See the [Mixkit music and sound effect licenses](https://mixkit.co/license/). Source recordings are excluded. The local audio cache is checked against `audio-sources.json`. DM Sans is included with its OFL license.
+The included dialogue WAVs were synthesized locally with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), voices af_heart and am_michael. To regenerate only the dialogue, install `kokoro-onnx==0.4.9` in a separate environment and place [kokoro-v1.0.onnx and voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in `.work/speech`. Run `python speech.py`, check the timings in `call.py` and rebuild the picture and mix.
+
+The four SVGs come from [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0). Trademarks belong to their owners. No endorsement is implied. [Photos.md](Photos.md) records the earlier generated food and courier artwork. The portraits and handset are adapted from the studio’s previous film work. DM Sans is included with its OFL license.
+
+Music is [Deep Urban by Eugenio Mininni](https://mixkit.co/free-stock-music/bass/), recut from 124 to 120 BPM. The [sound effects](https://mixkit.co/free-sound-effects/) include telephone, kitchen, paper, shutter, typing, notification, bell and motorbike recordings. See the [Mixkit licenses](https://mixkit.co/license/). The raw library files are excluded from the archive. Their downloads are checked against `audio-sources.json`.

@@ -11,7 +11,7 @@ from motion import frames, project, shots
 
 root = Path.cwd()
 base = root / "assets/Handset.blend"
-out = root / "Together.blend"
+out = root / "Service.blend"
 
 
 def interface(pack):
@@ -50,7 +50,7 @@ def interface(pack):
 def build(pack=True):
     bpy.ops.wm.open_mainfile(filepath=str(base))
     scene = bpy.context.scene
-    scene.name = "Together • devices"
+    scene.name = "Service • devices"
     scene.render.engine = "CYCLES"
     scene.cycles.samples = 4
     scene.cycles.max_bounces = 0
@@ -115,7 +115,7 @@ def render_frames(indices):
     scene = bpy.context.scene
     scene.render.use_border = True
     for t in indices:
-        dest = root / f".work/device/{t:04}.png"
+        dest = root / f".work/Service/{t:04}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         scene.frame_set(t + 1)
         quad = project(t, 425, 880) / [W, H]

@@ -6,26 +6,27 @@ from pathlib import Path
 
 import skia as sk
 
+import call
 import delivery
 import opening
 import restaurant
+import scan
 from ink import END, FPS, H, W, pixels
 
 CUTS = [
-    (60, opening.message),
-    (120, opening.two),
-    (270, opening.host),
-    (360, opening.invitation),
-    (480, opening.channels),
-    (540, restaurant.merge),
-    (690, restaurant.cart),
-    (780, restaurant.split),
-    (900, restaurant.kitchen),
-    (990, restaurant.finish),
-    (1140, delivery.dispatch),
-    (1200, delivery.scooter),
-    (1380, delivery.tracking),
-    (1440, delivery.promise),
+    (45, call.ring),
+    (240, call.phone),
+    (300, scan.paper),
+    (390, scan.prices),
+    (510, opening.channels),
+    (660, opening.host),
+    (735, opening.invitation),
+    (840, restaurant.cart),
+    (930, restaurant.split),
+    (1050, restaurant.kitchen),
+    (1200, delivery.dispatch),
+    (1320, delivery.tracking),
+    (1440, delivery.packages),
     (END, delivery.signoff),
 ]
 
@@ -33,12 +34,12 @@ CUTS = [
 def draw(t):
     surface = sk.Surface(W, H)
     shot = next(fn for last, fn in CUTS if t < last)
-    shot(surface if t < 60 else surface.getCanvas(), t)
+    shot(surface.getCanvas(), t)
     return surface
 
 
 def encode():
-    movie = ".work/Picture-Together.mp4"
+    movie = ".work/Picture-Service.mp4"
     args = [
         "ffmpeg",
         "-loglevel",
@@ -71,8 +72,8 @@ def encode():
         "-movflags",
         "+faststart",
         "-metadata",
-        "title=Together • Ordering Intelligence | Liive Studio",
-        ".work/cut-Together.mp4",
+        "title=Service • Ordering Intelligence | Liive Studio",
+        ".work/cut-Service.mp4",
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE) as p:
         for t in range(END):
@@ -82,7 +83,7 @@ def encode():
         p.stdin.close()
         if p.wait():
             raise RuntimeError("Encoding failed")
-    Path(".work/cut-Together.mp4").replace(movie)
+    Path(".work/cut-Service.mp4").replace(movie)
 
 
 if __name__ == "__main__":

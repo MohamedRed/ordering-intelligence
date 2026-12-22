@@ -44,25 +44,10 @@
     "https://assets.mixkit.co/active_storage/sfx/2933/2933.wav",
     "09efda1e588e5a1dedf4900d2a5806973329fd3ba78d17e7a6717ffa42a9c798"
   ],
-  "123": [
-    "Frying fish on a hot pan",
-    "https://assets.mixkit.co/active_storage/sfx/123/123.wav",
-    "a69432722475574cfa34fa6b5f4934f78093a331cd32fef59c8bb901bd519c06"
-  ],
-  "134": [
-    "Chopping food on the table",
-    "https://assets.mixkit.co/active_storage/sfx/134/134.wav",
-    "298c5f9796ce7ec6424c9723cd12f27a16955b36d4e1eb9452e136483fa721d3"
-  ],
   "2380": [
     "Paper quick movement",
     "https://assets.mixkit.co/active_storage/sfx/2380/2380.wav",
     "a6cf4c34aaeb090641b3464b9a76af2f1b7d0140a306797d46ccd9daf6cdb74d"
-  ],
-  "931": [
-    "Service bell",
-    "https://assets.mixkit.co/active_storage/sfx/931/931.wav",
-    "930dd7012583643d0858726e7b39af49568724105a888f804fc0c7e847224625"
   ],
   "1791": [
     "Cooking bell ding",
@@ -78,5 +63,10 @@
     "Deep Urban by Eugenio Mininni",
     "https://assets.mixkit.co/music/623/623.mp3",
     "ac7e28f0cdd6c607df199c759f34ca66cfebd881ea61c26473fb4cecebe64fa8"
+  ],
+  "1350": [
+    "Office telephone ring",
+    "https://assets.mixkit.co/active_storage/sfx/1350/1350.wav",
+    "1138c29484f7dd28926df33f3778dde753082d3de15a8cb2aa060bd35720ce6f"
   ]
 }

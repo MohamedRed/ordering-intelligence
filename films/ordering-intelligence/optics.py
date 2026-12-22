@@ -22,7 +22,7 @@ def retina(ui, t):
 
 @lru_cache(6)
 def phone(t):
-    im = sk.Image.open(f".work/device/{t:04}.png")
+    im = sk.Image.open(f".work/Service/{t:04}.png")
     return im.makeRasterImage()
 
 
@@ -57,10 +57,10 @@ def handset(c, t, ui=None, dx=0, dy=0, zoom=1, tilt=0):
     c.save()
     c.concat(m)
     c.clipRRect(mask, True)
-    key = t
+    key = t - {"host": 390, "queue": 150, "dispatch": 60}.get(ui, 0)
     if ui in {"channel", "telegram", "snap"}:
         key = 402
-    if ui == "queue" and t < 854:
+    if ui == "queue" and key < 854:
         key = 806
     if ui == "cart":
         key = 646

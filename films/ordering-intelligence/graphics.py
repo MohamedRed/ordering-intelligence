@@ -5,16 +5,16 @@ from math import cos, pi, sin
 import skia as sk
 
 from art import shade
-from ink import INK, WHITE, color, font, paint
+from ink import WHITE, color, font, paint
 from motion import ease
 
 TYPED = {
-    141: ("Discord", [141, 143, 145, 147, 149, 151, 153]),
-    209: ("WhatsApp", [209, 211, 213, 215, 217, 219, 221, 223]),
-    319: ("I’m in!", [319, 320, 322, 323, 324, 326, 328]),
-    624: ("Extra basil", [624, 626, 628, 629, 630, 631, 633, 635, 637, 639, 641]),
-    821: ("Extra basil", [821, 822, 824, 826, 828, 829, 830, 832, 835, 837, 839]),
-    1321: ("Delivered.", [1321, 1323, 1325, 1326, 1328, 1329, 1330, 1332, 1335, 1337]),
+    531: ("Discord", [531, 533, 535, 537, 539, 541, 543]),
+    599: ("WhatsApp", [599, 601, 603, 605, 607, 609, 611, 613]),
+    709: ("I’m in!", [709, 710, 712, 713, 714, 716, 718]),
+    793: ("Extra basil", [793, 795, 797, 798, 799, 800, 802, 804, 806, 808, 810]),
+    971: ("Extra basil", [971, 972, 974, 976, 978, 979, 980, 982, 985, 987, 989]),
+    1270: ("Delivered.", [1270, 1272, 1274, 1275, 1277, 1278, 1279, 1281, 1284, 1286]),
 }
 
 
@@ -52,10 +52,6 @@ def words(c, t, start, x, y, size, text, col=WHITE, face="title", align=0, mode=
             c.drawString(ch, 0, 0, ft, paint(col, min(1, a * 1.9)))
             c.restore()
         x += w + track
-
-
-def centred(c, t, start, text, s, col=INK, y=625, mode="spread", span=12):
-    words(c, t, start, 960, y, s, text, col, "title", 0.5, mode, span)
 
 
 def light(c, t, style):

@@ -6,6 +6,7 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
+from call import LINES, speech
 from graphics import TYPED
 from recordings import DURATION, SR, F, fade, recording
 
@@ -28,14 +29,13 @@ def music():
     muted = signal.sosfilt(signal.butter(2, 850, fs=SR, output="sos"), track, axis=0)
     for start, down, up, end, amt in [
         (0, 1, 12, 37, 0.36),
-        (138, 147, 205, 238, 0.47),
-        (261, 269, 302, 323, 0.51),
-        (473, 486, 505, 536, 0.66),
+        (36, 46, 222, 240, 0.58),
+        (264, 271, 282, 300, 0.60),
+        (562, 576, 607, 627, 0.45),
         (682, 692, 710, 735, 0.52),
-        (812, 823, 839, 852, 0.53),
-        (893, 904, 944, 975, 0.71),
-        (1066, 1075, 1083, 1096, 0.46),
-        (1130, 1144, 1157, 1175, 0.62),
+        (842, 853, 871, 890, 0.55),
+        (928, 945, 989, 1012, 0.5),
+        (1118, 1139, 1157, 1175, 0.62),
         (1290, 1309, 1320, 1341, 0.44),
         (1423, 1438, 1457, 1499, 0.55),
     ]:
@@ -43,6 +43,7 @@ def music():
         z = np.interp(np.arange(start * F, end * F) / F, [start, down, up, end], [0, amt, amt, 0])[:, None]
         track[s] = track[s] * (1 - z) + muted[s] * 0.62 * z
     track[-SR:] *= fade(SR)[::-1]
+    track *= np.interp(np.arange(DURATION) / F, [0, 34, 44, 219, 238], [1, 1, 0.31, 0.31, 1])[:, None]
     return track * 0.32
 
 
@@ -66,22 +67,19 @@ def effects():
         b = min(DURATION, a + len(audio))
         fx[a:b] += audio[: b - a, None] * np.sqrt([1 - pan, 1 + pan])
 
-    # Physical details around the product shots.
-    hit(0, 444, 0.053, 1, -0.07, 1.9)
-    hit(0, 123, 0.064, 1.03, 0.03, 1.2)
-    hit(5, 1791, 0.092, 1.24, 0.01, 0.49)
-    hit(9, 1791, 0.07, 1.57, 0.05, 0.53)
-    hit(15, 134, 0.111, 1.05, -0.26, 0.19)
-    hit(30, 1433, 0.148, 0.94, 0.2)
-    hit(46, 123, 0.065, 0.8, 0.18, 0.36)
-    for t, rate, pos in [(62, 0.78, -0.28), (75, 0.96, 0.28), (1397, 0.82, -0.23), (1404, 0.98, 0.19)]:
-        hit(t, 2933, 0.165, rate, pos, 0.42)
-    for t, rate in [(716, 0.96), (778, 1.17)]:
-        hit(t, 2380, 0.139, rate, 0, 0.51)
-    hit(900, 123, 0.12, 0.76, 0, 1.84)
-    hit(921, 134, 0.106, 1.14, 0.12, 0.21)
-    hit(988, 931, 0.115, 1.24, -0.18, 1.46)
-    hit(1134, 1606, 0.134, 0.83, 0.12, 1.34)
+    # Phone, scan passes, kitchen, courier and the two boxes touching down.
+    for t in [2, 20]:
+        hit(t, 1350, 0.117, 1.08, 0, 0.47)
+    hit(42, 2577, 0.11)
+    hit(240, 2380, 0.113, 1.1, -0.05, 0.48)
+    hit(271, 1433, 0.145, 0.94, 0.2)
+    hit(300, 2380, 0.104, 1.23, -0.2, 0.33)
+    hit(864, 2380, 0.137, 0.96, 0, 0.51)
+    hit(930, 444, 0.049, 1, 0, 2.4)
+    hit(1195, 1606, 0.114, 0.91, 0.13, 1.27)
+    for t, rate, pan in [(1337, 0.79, -0.31), (1372, 0.95, 0.32)]:
+        hit(t - 6, 2380, 0.103, rate, pan, 0.53)
+        hit(t, 2933, 0.152, rate, pan, 0.45)
     hit(1442, 1791, 0.112, 0.71, 0, 1.38)
     # Exact shared letter cues and a separate rhythm for short title punches.
     for text, stamps in TYPED.values():
@@ -95,34 +93,37 @@ def effects():
                     0.18 * (2 * i / len(text) - 1),
                     0.11,
                 )
-    for t in [69, 127, 189, 389, 494, 558, 691, 789, 934, 1006, 1091, 1161, 1215, 1385, 1458]:
+    for t in [245, 319, 409, 516, 579, 747, 843, 938, 1068, 1149, 1215, 1458]:
         for i in range(3):
             hit(t + 2 * i, 1125 if i != 1 else 2541, 0.076 - 0.007 * i, 1 + 0.12 * i, -0.11 + 0.09 * i, 0.1)
-    for t in [121, 182, 218, 299, 361, 552, 607, 690, 722, 855, 1117, 1211, 1449]:
-        hit(t, 2577, 0.124, 0.86 + (t % 5) * 0.13, 0.06)
-    for t in [4, 150, 270, 307, 375, 381, 492, 644, 815, 1086, 1123, 1316, 1407]:
-        hit(t, 2356, 0.119, 0.89 + t % 5 * 0.11, -0.05)
-    hit(732, 1791, 0.115, 0.95, -0.26, 0.66)
-    hit(744, 1791, 0.115, 1.27, 0.26, 0.66)
-    hit(303, 2356, 0.118, 1.19, 0.25)
-    hit(717, 1489, 0.055, 1.98, 0, 0.85, 0.18)
+    for t in [266, 271, 276, 350, 514, 573, 608, 693, 752, 778, 1004, 1146, 1183, 1210, 1449]:
+        hit(t, 2577, 0.116, 0.86 + (t % 5) * 0.13, 0.06)
+    for t in [206, 407, 413, 540, 660, 697, 795, 862, 932, 1265]:
+        hit(t, 2356, 0.113, 0.89 + t % 5 * 0.11, -0.05)
+    hit(882, 1791, 0.115, 0.95, -0.26, 0.66)
+    hit(894, 1791, 0.115, 1.27, 0.26, 0.66)
     for t, rate in [
-        (58, 1.6),
-        (121, 1.57),
-        (257, 1.14),
-        (357, 1.73),
-        (460, 1.53),
-        (549, 1.63),
-        (684, 1.42),
-        (781, 1.69),
-        (893, 1.71),
-        (993, 1.22),
-        (1077, 1.53),
+        (44, 1.57),
+        (236, 1.38),
+        (300, 1.54),
+        (389, 1.42),
+        (480, 1.7),
+        (510, 1.54),
+        (651, 1.57),
+        (735, 1.65),
+        (830, 1.52),
+        (930, 1.48),
+        (1040, 1.62),
+        (1137, 1.7),
         (1200, 1.6),
-        (1386, 1.37),
+        (1320, 1.37),
         (1438, 1.2),
     ]:
         hit(t, 1489, 0.07, rate, 0, 1.39, 0.37 / rate)
+    for start, name in LINES:
+        voice = signal.sosfilt(signal.butter(2, 100, "highpass", fs=SR, output="sos"), speech(name))
+        voice *= 0.089 / np.sqrt(np.mean(voice**2))
+        fx[start * F : start * F + len(voice)] += (0.35 * np.tanh(voice / 0.35))[:, None]
     return fx
 
 
@@ -135,7 +136,7 @@ def arrange():
     print("Premaster peak", np.max(abs(track)))
     if np.max(abs(track)) > 0.89:
         raise ValueError("Insufficient headroom")
-    wavfile.write(".work/Together.wav", SR, track.astype(np.float32))
+    wavfile.write(".work/Service.wav", SR, track.astype(np.float32))
 
 
 if __name__ == "__main__":

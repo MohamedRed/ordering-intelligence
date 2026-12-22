@@ -1,6 +1,7 @@
 """Concept group-order surfaces, illustrated with the same restaurant and guests."""
 
 from art import avatar, disc, photo, shade
+from branding import logo
 from components import BG, CREAM, SUB, action, head, txt
 from ink import INK, LIME, WHITE, box, color, dot, line
 from motion import ease
@@ -38,7 +39,8 @@ def invite(c, t):
         tap = i == 0 and t >= 218
         if tap:
             box(c, 21, y, 341, 55, 28, col)
-        txt(c, channel, 39, y + 35, 21, INK if tap else col)
+        logo(c, channel.lower(), 51, y + 27, 37)
+        txt(c, channel, 83, y + 35, 21, INK if tap else col)
         line(c, [(328, y + 21), (335, y + 28), (328, y + 35)], INK if tap else WHITE, 2)
     action(c, "Copy invite link")
 
@@ -59,13 +61,10 @@ def channel(c, t):
     photo(c, "oven", 20, 160, 344, 200, 0.5, 27)
     txt(c, "Otto Nice", 22, 426, 44)
     txt(c, "Group order", 23, 470, 22, "B5BBFF")
-    for i, (name, note) in enumerate([("Mia", "Host"), ("Sam", "Joined")]):
-        y = 541 + i * 83
-        avatar(c, i, 53, y, 30)
-        txt(c, name, 101, y + 8, 24)
-        txt(c, note, 351, y + 6, 17, SUB, "m", 1)
+    txt(c, "Invite friends to your cart.", 24, 558, 23)
+    txt(c, "Pay together or separately.", 24, 599, 21, SUB, "m")
     box(c, 22, 718, 340, 66, 33, "5865F2")
-    txt(c, "Open shared cart", 192, 760, 21, WHITE, "b", 0.5)
+    txt(c, "Start group order", 192, 760, 21, WHITE, "b", 0.5)
 
 
 def snap(c, t):

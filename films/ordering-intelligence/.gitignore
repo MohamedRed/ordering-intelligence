@@ -9,3 +9,6 @@ __pycache__/
 /assets/app/*.png
 /Together.blend
 /Extra-Basil.blend
+/Service.blend
+/Packages.blend
+!/assets/voices/*.wav

@@ -8,9 +8,9 @@ import cv2 as cv
 import numpy as np
 
 from ink import END, FPS, H, W
-from motion import frames, project
+from motion import frames, screen_corners
 
-movie = sys.argv[1] if len(sys.argv) > 1 else "Together.mp4"
+movie = sys.argv[1] if len(sys.argv) > 1 else "Service.mp4"
 
 
 def streams():
@@ -32,12 +32,14 @@ def streams():
 
 # Per-shot static areas. Animated map and interaction regions are excluded.
 HOLDS = {
-    "host": (220, 251, 64, 773),
-    "channel": (386, 450, 60, 740),
-    "cart": (567, 675, 65, 670),
-    "queue": (798, 888, 62, 694),
-    "dispatch": (1100, 1138, 65, 688),
-    "tracking": (1320, 1369, 80, 779),
+    "voice": (66, 215, 65, 240),
+    "menu": (325, 379, 75, 680),
+    "host": (610, 641, 64, 773),
+    "channel": (416, 480, 60, 730),
+    "cart": (754, 825, 65, 670),
+    "queue": (948, 1038, 62, 694),
+    "dispatch": (1160, 1198, 65, 688),
+    "tracking": (1269, 1314, 80, 779),
 }
 
 
@@ -62,7 +64,7 @@ def check():
         key = frames[t][0]
         first, last, top, bottom = HOLDS[key]
         if first <= t < last:
-            mat = cv.getPerspectiveTransform(project(t), dst)
+            mat = cv.getPerspectiveTransform(screen_corners(t), dst)
             actual = cv.warpPerspective(cv.cvtColor(bgr, cv.COLOR_BGR2GRAY), mat, (384, 829))
             a, b = detail(refs[key], top, bottom), detail(actual, top, bottom)
             # Estimate subpixel translation in the rectified UI plane.
